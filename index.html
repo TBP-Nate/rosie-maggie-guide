@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rosie & Maggie field guide</title>
+<meta name="claude:search" content="A phone-first field training dashboard for two pointing dogs. It shows today's training plan by date, step-by-step guidance with do and don't cues, a quick session log with 1 to 5 scores, progress bars per dog, the 24-week plan, a video library and an e-collar quick reference. Dark green field band, white cards, orange accent, big tap targets. Also called a bird dog training tracker or gun dog training app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Field guide">
+<meta name="application-name" content="Field guide">
+<meta name="theme-color" content="#263D32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6F2,#101A14);--ink:light-dark(#17231C,#E8EDE6);--band:light-dark(#263D32,#1C2E25);--card:light-dark(#FFFFFF,#18261E);
+--line:light-dark(#D9DED5,#2C3D33);--mut:light-dark(#5B6A60,#9DAA9F);--acc:light-dark(#E8590C,#FF7A2E);--acc2:light-dark(#FDEBDD,#3A2316);
+--ro:light-dark(#B5432C,#E58A72);--ma:light-dark(#2F6F8F,#72B3D3);--ok:light-dark(#2E7D4F,#6CC48F);--warn:light-dark(#A85A00,#F0A54A);
+--soft:light-dark(#EEF1EA,#14211A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,46px)}h2{font-size:28px;margin:26px 0 10px}h3{font-size:22px}
+a{color:var(--acc)}
+p{margin:6px 0}
+header{background:var(--band);color:#F1F4EE;padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left))}
+header .in,main{max-width:760px;margin:0 auto}
+header .sub{font-size:18px;opacity:.9;margin-top:6px}
+header .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#FF7A2E}
+main{padding:4px max(14px,env(safe-area-inset-right)) 24px max(14px,env(safe-area-inset-left))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut)}.sm{font-size:15px}
+.dog{border-left:8px solid var(--c)}.dog h3{color:var(--c)}
+.ro{--c:var(--ro)}.ma{--c:var(--ma)}
+.pill{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);margin:2px 4px 2px 0}
+.big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:64px;line-height:1;color:var(--acc)}
+details.step{border-top:1px solid var(--line)}
+details.how{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+details.how>summary{list-style:none;display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--acc)}
+details.how>summary::-webkit-details-marker{display:none}
+details.how[open]>summary svg.ch{transform:rotate(90deg)}
+.hb{padding:0 12px 12px}
+.hs{border-top:1px solid var(--line);padding:10px 0}
+.hs h4{margin:0 0 6px;font-size:17px}
+.hs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.hs dt{font-weight:600;color:var(--mut);font-size:14px;padding-top:2px}
+.hs dd{margin:0}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--mut)}
+details.step:first-of-type{border-top:0}
+details.step summary{list-style:none;display:flex;gap:12px;align-items:center;min-height:56px;cursor:pointer;font-weight:600}
+details.step summary::-webkit-details-marker{display:none}
+details.step summary .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700}
+details.step[data-done] summary .n{background:var(--ok);color:#fff}
+details.step summary .t{flex:1}
+details.step summary svg{flex:none;transition:transform .2s}
+details.step[open] summary svg.ch{transform:rotate(90deg)}
+.sb{padding:0 0 14px 46px}
+.sb ul{margin:6px 0;padding-left:20px}.sb li{margin:4px 0}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.chk input{width:26px;height:26px;accent-color:var(--ok);flex:none;margin:0}
+.vid{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px}
+.vid .pl{flex:none;width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.vid b{display:block;font-weight:600;line-height:1.25}
+.vid small{display:block;color:var(--mut);font-size:14px}
+.vid em{display:block;font-style:normal;font-size:13px;color:var(--acc);font-weight:600;text-transform:none}
+.cues{list-style:none;padding:0;margin:8px 0}
+.cues li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.cues li:first-child{border-top:0}
+.cues .k{flex:none;font-weight:700;font-size:14px;min-width:46px;text-align:center;border-radius:6px;padding:1px 6px;height:fit-content}
+.k.do{background:var(--ok);color:#fff}.k.no{background:var(--acc);color:#fff}
+.alert{background:var(--acc2);border:1px solid var(--acc);border-radius:14px;padding:14px 16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:600 17px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.wide{width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=date],textarea{font:16px Barlow,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:14px 0}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{min-height:48px;min-width:48px;padding:0 14px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;cursor:pointer;flex:1 0 auto;text-align:center}
+.seg input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input.r:checked+label{background:var(--ro);border-color:var(--ro);color:#fff}
+.seg input.m:checked+label{background:var(--ma);border-color:var(--ma);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.status{font-size:15px;color:var(--mut);margin:8px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ent{border-top:1px solid var(--line);padding:12px 0}
+.ent:first-child{border-top:0}
+.sk{margin:10px 0}
+.sk .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.sk .tr{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin-top:4px}
+.sk .tr i{display:block;height:100%;background:var(--c)}
+.wk{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk.now{background:var(--acc2);border-radius:10px;padding:10px;margin:0 -10px;border-top-color:transparent}
+.wk .no{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;line-height:1}
+.wk a{font-size:15px}
+.days{list-style:none;padding:0;margin:0}
+.days li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.days li:first-child{border-top:0}
+.days li.now{font-weight:600}
+.days b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;border-radius:10px}
+nav a[aria-current]{color:var(--acc);background:var(--acc2)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px}
+.note{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Rosie & Maggie</h1>
+  <div class="sub" id="hsub">Field guide</div>
+  <div class="bar" aria-hidden="true"><i id="hbar" style="width:0"></i></div>
+</div></header>
+
+<main>
+<section id="v-today"></section>
+
+<section id="v-log" class="hide">
+  <h2>Log a session</h2>
+  <form id="logf" class="card" autocomplete="off">
+    <fieldset><legend>Dog</legend><div class="seg">
+      <input type="radio" name="dog" id="lg-dog-r" value="rosie" class="r" checked><label for="lg-dog-r">Rosie</label>
+      <input type="radio" name="dog" id="lg-dog-m" value="maggie" class="m"><label for="lg-dog-m">Maggie</label>
+    </div></fieldset>
+    <fieldset><legend><label for="lg-date">Date</label></legend><input type="date" id="lg-date"></fieldset>
+    <fieldset><legend>Where</legend><div class="seg">
+      <input type="radio" name="loc" id="lg-loc-home" value="Home" checked><label for="lg-loc-home">Home</label>
+      <input type="radio" name="loc" id="lg-loc-hh" value="Horse & Hunt"><label for="lg-loc-hh">Horse & Hunt</label>
+      <input type="radio" name="loc" id="lg-loc-oth" value="Other"><label for="lg-loc-oth">Other</label>
+    </div></fieldset>
+    <div id="lg-scores"></div>
+    <p class="note">1 not yet, 2 beginning, 3 developing, 4 consistent in familiar places, 5 reliable where tested.</p>
+    <fieldset><legend>Gunfire today</legend><div class="seg">
+      <input type="radio" name="gun" id="lg-g-na" value="na" checked><label for="lg-g-na">None</label>
+      <input type="radio" name="gun" id="lg-g-calm" value="calm"><label for="lg-g-calm">Calm</label>
+      <input type="radio" name="gun" id="lg-g-unsure" value="unsure"><label for="lg-g-unsure">Unsure</label>
+      <input type="radio" name="gun" id="lg-g-avoid" value="avoided"><label for="lg-g-avoid">Avoided</label>
+    </div>
+    <input type="text" id="lg-gdist" placeholder="Distance and setting, e.g. 80 yards, shot over a pigeon" style="margin-top:8px"></fieldset>
+    <fieldset><legend><label for="lg-min">Minutes trained</label></legend><input type="number" id="lg-min" inputmode="numeric" min="0" max="240" placeholder="e.g. 12"></fieldset>
+    <fieldset><legend><label for="lg-well">What went well</label></legend><textarea id="lg-well"></textarea></fieldset>
+    <fieldset><legend><label for="lg-work">What needs work</label></legend><textarea id="lg-work"></textarea></fieldset>
+    <fieldset><legend><label for="lg-next">Goal for next session</label></legend><textarea id="lg-next"></textarea></fieldset>
+    <fieldset><legend><label for="lg-notes">Other notes</label></legend><textarea id="lg-notes"></textarea></fieldset>
+    <button class="btn wide" type="submit" id="lg-save">Save session</button>
+    <div class="status" id="lg-msg" role="status"></div>
+  </form>
+  <h2>Recent sessions</h2>
+  <div class="card" id="lg-recent"><p class="mut">No sessions logged yet.</p></div>
+  <p class="status" id="st-store"></p>
+</section>
+
+<section id="v-progress" class="hide"></section>
+<section id="v-plan" class="hide"></section>
+<section id="v-videos" class="hide"></section>
+<section id="v-gear" class="hide"></section>
+</main>
+
+<nav id="nav" aria-label="Sections"></nav>
+
+<script>
+{
+const ICON={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+journal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM9 9h6M9 13h6"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/>',
+play:'<path d="M8 5l11 7-11 7z"/>',
+whistle:'<path d="M3 10h11a5 5 0 1 1-5 5H3zM14 10V6h4"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',
+bird:'<path d="M3 13c4 0 6-3 9-3 2 0 3 1 4 2l5-2-3 4c0 3-3 6-8 6-4 0-6-3-7-7zM16 9l1-4"/>',
+warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>'};
+const ic=(k,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- program data (matches the Drive doc) ---------- */
+const START=Date.UTC(2026,11,21);
+const DOGS={rosie:{name:'Rosie',cls:'ro',she:'she',her:'her'},maggie:{name:'Maggie',cls:'ma',she:'he',her:'him'}};
+const SKILLS=[['heel','Heel'],['recall','Recall'],['handling','Handling'],['birds','Birds'],['point','Point'],['retrieve','Retrieve']];
+
+const V={
+twodog:{id:'mKLH8wqDUYk',t:'How I set up a two dog Pro 550 plus on the dog selection',ch:'Gun Dog Supply',len:'2:47'},
+pro550:{id:'OzAfdcDHT0A',t:'Overview of the Garmin PRO 550 PLUS: Train. Track. Simplify.',ch:'Gun Dog Supply',len:'6:26'},
+ecollar:{id:'EBi6_SzQ-dk',t:'Positive E-Collar Conditioning with your Bird Dog: Intro with 10 Sessions',ch:'Whitewater Gundogs',len:''},
+recall:{id:'7T8uVkO9nqc',t:'How To Keep Your Dog From Running Away From You (E-collar Training)',ch:'Standing Stone Kennels',len:'13:08'},
+whistle:{id:'uveIvyrC2D8',t:'3 Whistle Commands You NEED To Teach Your Dog',ch:'Mordor Gundogs',len:'5:32'},
+checkcord:{id:'bVvDmSTj8XE',t:'How To: Train With a Check Cord on Birds',ch:'Dogs Unlimited LLC',len:'6:03'},
+naturalpoint:{id:'2htfvi5csf4',t:'How To Train Your Bird Dog: A No-Stress Method To Bring Out Natural Pointing',ch:'Mark Payton Gundogs',len:'11:17'},
+launcher:{id:'gBpfwosj3XM',t:'Everything You Want to Know about the SportDOG Launcher',ch:'SportDOG Brand',len:'1:39'},
+launchdemo:{id:'6vYFSNr2rJs',t:'Pointing Birds: Upland Bird Dog Training, Part 1',ch:'Standing Stone Kennels',len:'14:31',note:'Launcher training demo. The launcher shown may not be a SportDOG.'},
+steady:{id:'mvdLShdAfZY',t:'Pro Tip: Help Your Dog Point Longer And Stand Steady',ch:'Standing Stone Kennels',len:'10:05'},
+whoa:{id:'vMrOlbciH8A',t:'How to Teach WHOA to a Hunting Dog, part 1',ch:'MidwayUSA (Scott Linden)',len:'4:47',note:'Ask your trainer before starting a whoa program.'},
+retrieve:{id:'D7ubrgSiPhY',t:'Teach Any Dog To Retrieve',ch:'Standing Stone Kennels',len:'16:00'},
+gunmistakes:{id:'XuTx1SAWgnk',t:'Avoid These Mistakes While Introducing Your Dog to Gun Fire',ch:'Standing Stone Kennels',len:'13:33'},
+gunshy:{id:'pigmb3tKwS8',t:'Fix Or Prevent Gun Shy Bird Dogs And Duck Dogs',ch:'Standing Stone Kennels',len:'13:01'},
+backing:{id:'8P9zWFgXUQo',t:'Accelerated Dog Training: Backing and Whoa in 2 Days',ch:'Mark Payton Gundogs',len:'15:12'},
+range:{id:'vIdbrc4MWCA',t:'How I Tighten Up My Big Running Bird Dog',ch:'Whitewater Gundogs',len:'11:50'},
+leaveit:{id:'PErOsMtMeC4',t:'Teach Your Dog Impulse Control Today',ch:'Standing Stone Kennels',len:'15:44',note:'The leave-it drill Nate started with. Checked by title, channel, chapters and transcript.'},
+heel:{id:'qIzc-piF7TE',t:'Teach Your Dog To Heel In Less Than 10 Minutes',ch:'Standing Stone Kennels',len:'10:56',note:'Uses the EasyLead.'},
+heelpos:{id:'fdD7ibkW6qY',t:'Teach Your Dog Proper Heeling Position',ch:'Standing Stone Kennels',len:'21:00'},
+heeldrill:{id:'iOMCaWAs5Jw',t:'Teach Your Dog To Heel With This Simple Daily Drill',ch:'Standing Stone Kennels',len:'12:07'},
+whoa2:{id:'ZLnAKB3qtlA',t:'Teach Whoa In Four Minutes',ch:'Mark Payton Gundogs',len:'4:00',note:'Ask your trainer before starting a whoa program.'},
+podcast:{id:'TciHvlEb8aw',t:'What Wild Birds Teach a Pointing Dog with Mark Payton',ch:'Birdshot Podcast',len:'1:35:31',note:'A long podcast, good for background listening.'}};
+
+const SRC={
+horak:['Jordan Horak, Gun Dog magazine: how to use a whistle','https://www.gundogmag.com/editorial/how-to-use-whistle-dog-training/465058'],
+macf:['Robin MacFarlane, Gun Dog Supply: recall work on a long line','https://www.gundogsupply.com/ec-video-blog-07-text--recall-.html'],
+carter:['Jason Carter, Project Upland: collar conditioning','https://projectupland.com/?p=6083'],
+garmin:['Garmin PRO 550 Plus owner\'s manual','https://www8.garmin.com/manuals/webhelp/pro550plus/EN-US/Pro_550_Plus_OM_EN-US.pdf'],
+morehouse:['Jim Morehouse, SportDOG: training pointing dogs with birds, part 2','https://sportdog.com/hunting-training-tips/training-pointing-dogs-with-birds-part-two'],
+chestnut:['Mark Chestnut, Gun Dog magazine: using pigeons for training','https://www.gundogmag.com/editorial/using-pigeons-for-training-bird-dogs/377366'],
+moore:['Jeremy Moore, Gun Dog magazine: a steady pointing dog without e-collars','https://www.gundogmag.com/editorial/steady-pointing-dog-without-ecollars/524347'],
+westrange:['Bob West, Gun Dog magazine: developing range in a pointing dog','https://www.gundogmag.com/editorial/developing-range-pointing-dog/390201'],
+westback:['Bob West, Gun Dog magazine: teaching bird dogs backing','https://www.gundogmag.com/editorial/teaching-bird-dogs-backing/521445'],
+havel:['Jerry Havel, Pineridge Grouse Camp, Royal Canin Sporting Dog: training a pointing dog to honor','https://prd-sportingdog-cm-01.royalcanin.com/training/how-to-train-a-pointing-dog-to-honor'],
+cacchio:['Jerry Ray Cacchio, Gun Dog magazine: simple steps to teaching the retrieve','https://www.gundogmag.com/editorial/simple-steps-teaching-retrieve/477656'],
+sskleave:['Ethan Pippitt, Standing Stone Kennels: impulse control and leave it (video)','https://www.youtube.com/watch?v=PErOsMtMeC4'],
+carterheel:['Jason Carter, Project Upland: teaching your dog to heel','https://projectupland.com/?p=7187'],
+macfheel:['Robin MacFarlane, Gun Dog Supply: teaching heel, one step at a time','https://www.gundogsupply.com/ec-video-blog-52-introducing-stairs.html'],
+smithbryant:['Susanna Love Smith with Ried Bryant, Gun Dog magazine: everyday obedience and pointing dogs','https://www.gundogmag.com/editorial/everyday-obedience-influencing-pointing-dogs/498319'],
+smedley:['Talmage Smedley, Gun Dog magazine: introducing gunfire','https://www.gundogmag.com/editorial/introduce-gunfire-to-gun-dog/499958']};
+
+/* Each step: h title, s setup and gear, c cue sequence and reward, r reps, ok success before moving on, x common mistakes, stop when to stop or step back */
+const HOWTO={
+ecollar:{t:'E-collar conditioning (Garmin PRO 550 Plus)',vids:['ecollar','pro550'],src:['carter','macf','garmin'],
+ pre:'The collar only backs up cues the dog already knows. Never use it on a dog that is scenting, pointing or on a bird.',
+ steps:[
+ {h:'Let the dog wear the collar first',s:'Collar on and snug, dial on N so the keys are locked.',c:'No cues. Put it on for meals, play and walks, not only for training.',r:'Every outing for 3 to 5 days.',ok:'The dog doesn\'t react when you put the collar on.',x:'Putting the collar on only for training, so the dog learns it means pressure.',stop:'Rubbing or red spots: loosen it, rest the neck a day, and check fit again.'},
+ {h:'Practice the handheld without the dog',s:'The handheld only.',c:'Pick a color, press tone, then the low key, until you can do it without looking down.',r:'About 10 presses for each dog\'s color.',ok:'You pick the right color and key in under half a second.',x:'Fumbling for the remote and missing the moment. Carter warns the timing window is about half a second.',stop:'If you still look down to find a key, keep practicing before you use it on a dog.'},
+ {h:'Find each dog\'s working level',s:'Quiet yard, dog on leash and relaxed, collar snug with contact points on skin.',c:'Start at dial level 1, momentary, low key. One tap. Watch for an ear flick, head turn, lip lick or blink. If nothing, go up one step and tap again a few seconds later.',r:'One tap per level, a few seconds apart, until you see the first sign.',ok:'You have a working level written down for each dog under Gear.',x:'Starting high. A wet dog feels it more, so the level can change on wet days.',stop:'A yelp, jump or scramble means it\'s too high. Go back down, play with the dog and end the session.'},
+ {h:'Pair it with COME on a leash',s:'6-foot leash at first, then the 15-foot long line. Cue: COME.',c:'Say the cue once while you hold continuous at the working level and guide gently with the leash. Let go of the button the moment the dog turns toward you. Praise and reward when the dog reaches you.',r:'5 to 8 reps a session, once or twice a day. MacFarlane does about a week of this before long-line recall.',ok:'The dog turns toward you on the cue before you guide with the leash.',x:'Using it for a cue the dog doesn\'t know yet, or raising the level when the dog is confused, not refusing.',stop:'If the dog cowers, slows down or avoids you, drop the level, go back to the leash alone, and ask Holzinger.'}]},
+
+name:{t:'Name and COME up close',vids:['recall','whistle'],src:['cacchio','macf'],nov:'There\'s no checked video just for name response. These two cover recall and the whistle.',
+ steps:[
+ {h:'Name game',s:'Indoors or a quiet yard, small soft treats in your pocket.',c:'Say the name once in a happy voice while the dog looks away. Mark "yes" the moment the head turns and reward.',r:'10 a session, twice a day, for a week.',ok:'The head turns fast 9 times out of 10 at home.',x:'Repeating the name, or using it to scold.',stop:'If the dog stops looking, slow down or use a better treat.'},
+ {h:'Add COME up close',s:'Same quiet place, dog on a leash.',c:'Name, then COME once, and back up a few steps so the dog follows. Reward right at your feet. Touch the collar before the treat.',r:'5 to 8 a session.',ok:'Comes all the way to your hand from 2 to 5 yards every time.',x:'Rewarding a dog that stops short. MacFarlane only rewards a dog that comes all the way in.',stop:'If the dog hesitates, go back to a shorter distance.'},
+ {h:'Add small distractions',s:'Yard with a toy on the ground or someone walking by.',c:'Same as before. Call only when you can help the dog finish with the leash.',r:'5 a session.',ok:'4 of 5 all the way in. Then move on to recall on a long line.',x:'Calling the dog away from something fun every time, so COME means the fun ends.',stop:'Two misses in a row: make it easier.'}]},
+
+recall:{t:'Recall on a long line',vids:['recall'],src:['macf','carter'],
+ pre:'Do e-collar conditioning before adding the collar to recall.',
+ steps:[
+ {h:'Long line in a quiet yard',s:'15 to 30-foot long line on a flat collar or harness, never on the e-collar. Quiet yard.',c:'Let the dog wander. When it isn\'t looking at you, call once: name plus COME. If it doesn\'t turn, a light pull on the line, or the working-level tap if it\'s collar-conditioned. Reward only when the dog arrives within touching distance.',r:'3 to 5 a session, with a gap between calls.',ok:'4 of 5 come all the way in on the first call.',x:'Calling right as the dog wanders off. MacFarlane says that makes a dog that never leaves your side. Accepting a dog that stops partway.',stop:'If the dog slows down or looks worried, shorten the distance and pay better.'},
+ {h:'New places',s:'Same long line in a place with new smells, as MacFarlane does.',c:'Same sequence.',r:'3 to 5 a session.',ok:'4 of 5 all the way in, somewhere new.',x:'Repeating the cue over and over.',stop:'Misses: go back to the yard for a session.'},
+ {h:'With distractions',s:'Bird scent nearby, or the other dog tied out at a distance.',c:'Same sequence, from a short distance first.',r:'3 to 5 a session.',ok:'4 of 5 all the way in with the distraction.',x:'Calling a dog off a pointed bird. Never stim a dog on scent.',stop:'If the dog ignores you twice, move farther from the distraction.'},
+ {h:'Drop the line',s:'Let the line drag, then take it off.',c:'Same sequence. Step on the line if you need to.',r:'3 to 5 a session.',ok:'Same results as on the line.',x:'Going off line too soon.',stop:'One bad miss: back on the line for a week.'}]},
+
+whistle:{t:'Whistle cues: come, turn, sit or whoa',vids:['whistle'],src:['horak','westrange'],
+ pre:'The words are COME and SIT. The whistle patterns are still open: if Holzinger used any, use his. Horak uses 3 short toots for come, 2 for turn and 1 sharp toot for sit. Many pointing-dog trainers use a long trill for come instead. Pick one pattern for each cue and keep it.',
+ steps:[
+ {h:'Check the word first',s:'Quiet yard, long line.',c:'Give the verbal cue once. Reward a clean response.',r:'5 for each cue.',ok:'4 of 5 on the first ask. Horak teaches the behavior, then the word, then the whistle.',x:'Whistling a cue the dog doesn\'t know. Horak says that has the dog learning two things at once.',stop:'If the word isn\'t solid, keep working the word and leave the whistle for later.'},
+ {h:'Whistle, then the word',s:'Same place, one whistle only.',c:'Blow the pattern, then say the word right after it. Reward the response.',r:'5 a session, one cue per session to start.',ok:'The dog starts moving on the whistle before you finish the word.',x:'Blowing the whistle for no reason, or using the same pattern for two things.',stop:'If the dog looks confused, go back to the word alone for a session.'},
+ {h:'Whistle alone',s:'Same place.',c:'Whistle only. If there\'s no response in about 2 seconds, say the word. Reward.',r:'5 a session.',ok:'4 of 5 on the whistle alone.',x:'Too much whistle. Horak says less is more.',stop:'Two misses in a row: go back to the whistle plus the word.'},
+ {h:'Turn whistle in the field',s:'Open field, dog hunting ahead.',c:'When the dog gets too far ahead, toot the turn and change your own direction across the field. Praise when the dog swings with you.',r:'Each time the dog gets too far out, across a 10 to 15 minute walk.',ok:'The dog swings on the toot most of the time.',x:'Scolding the dog for range. West says to whistle and turn instead.',stop:'If the dog starts hanging close to you, whistle less and let it hunt.'}]},
+
+range:{t:'Check-ins and range',vids:['range'],src:['westrange','macf'],
+ pre:'West starts this once the dog comes when called and is collar-conditioned.',
+ steps:[
+ {h:'The weave walk',s:'Flat field with short cover, no birds, check cord or collar on.',c:'Cast the dog with FREE and your hand signal, and walk briskly. When the dog gets too far ahead, toot the turn whistle and turn your line across the field. Praise when the dog turns with you.',r:'Several turns in a 10 to 15 minute session.',ok:'The dog turns with you on the toot most of the time.',x:'Nagging the dog about range.',stop:'If the dog starts to hang close or looks worried, stop whistling and let it hunt.'},
+ {h:'If the dog doesn\'t follow',s:'Same field.',c:'Call the name and swing your arm in the direction you\'re going. West adds WHOA and a cast with the arm, once whoa is taught.',r:'As needed in each session.',ok:'The dog follows the arm signal.',x:'Calling over and over.',stop:'If the dog won\'t leave your side, quit directing it for a few sessions.'},
+ {h:'Reward check-ins',s:'Any walk.',c:'When the dog looks back or swings back on its own, praise softly. Don\'t call it in constantly.',r:'Count check-ins in 10 minutes.',ok:'Check-ins happen without being asked, a few times in 10 minutes.',x:'Constant calling, which MacFarlane says makes a dog that never leaves you.',stop:'None needed. Just note the count.'},
+ {h:'Add birds at the ends of the swings',s:'Bird cover. Plant 2 or 3 birds far apart, at the far ends of the left and right swings.',c:'Same as the weave walk. The birds reward the crossing pattern.',r:'2 or 3 birds a session.',ok:'The dog hunts side to side in front of you.',x:'Letting the dog chase a flushed bird or go back to an old find.',stop:'If the dog runs off after birds, go back to the check cord.'}]},
+
+checkcord:{t:'Check cord on birds',vids:['checkcord','naturalpoint'],src:['morehouse','chestnut'],
+ pre:'Pigeons are the bird. At home: no gun and no launcher yet. Never stim a dog on a bird.',
+ steps:[
+ {h:'Plant a pigeon and let the dog find it',s:'Small field with good cover. Chestnut puts the pigeon to sleep: head under a wing, laid on that wing, held still a few seconds. It usually stays put about 10 minutes. Dog on a 15 to 30-foot check cord.',c:'Bring the dog in crosswind or from downwind so the scent reaches it. Stay quiet and let the nose work.',r:'2 or 3 birds a session.',ok:'The dog finds the bird with its nose and stops, even for a moment.',x:'Planting in the same spot every time.',stop:'If the dog starts to avoid the bird, go back to easy, fun finds with no pressure.'},
+ {h:'Hold the point',s:'Same setup.',c:'When the dog points, walk up the cord hand over hand and stand beside it quietly. If it moves toward the bird, a light tug, plus WHOA once it\'s taught. Morehouse repeats until the tug alone works, then until neither is needed.',r:'Each bird.',ok:'The dog stands until you reach it.',x:'Letting the dog catch a bird. Too many commands. Chestnut keeps commands to a minimum.',stop:'If the dog stops pointing or turns away from the bird, ease off the cord.'},
+ {h:'Flush and release',s:'Same setup.',c:'You flush the bird by nudging it with your foot. Hold the dog while the bird flies, then release with FREE.',r:'Each bird.',ok:'The dog watches the bird go without fighting the cord.',x:'Release traps with young dogs. Morehouse says they can scare a dog off bird scent.',stop:'If the dog fights the cord hard, end with an easy find.'}]},
+
+point:{t:'Natural point, duration and the launcher',vids:['naturalpoint','steady','launcher','launchdemo'],src:['chestnut','moore','morehouse'],
+ pre:'Let the point happen. The collar is never used on a pointing dog.',
+ steps:[
+ {h:'Let the point happen',s:'Planted pigeon, check cord, approach from downwind.',c:'Stay quiet. Walk in once the dog points and count the seconds.',r:'2 or 3 birds a session.',ok:'The dog points on scent, not on sight.',x:'Flushing too early, or talking to the dog.',stop:'If the dog creeps in, go to the launcher step.'},
+ {h:'Build duration a little at a time',s:'Same setup.',c:'Walk in slowly and stand beside the dog. Wait a few more seconds each session before you flush. Keep your hands off unless Holzinger showed you how to style a dog.',r:'2 or 3 birds a session.',ok:'Holds about 10 seconds reliably, then 20, then 30.',x:'Pushing for long points before the dog points reliably.',stop:'If the dog gets sticky or points where a bird used to be, which Chestnut warns about, move to new spots and use fewer reps.'},
+ {h:'Use the launcher for creeping',s:'Pigeon in the SportDOG launcher. One dog at a time. No gun. Never aim the launcher at a dog. Moore starts upwind of the launcher, then works from downwind.',c:'When the dog points and then takes a step, launch just after that first step. Chestnut uses this so the dog learns that moving makes birds leave.',r:'2 or 3 launches a session.',ok:'The dog stops creeping.',x:'Launching while the dog is standing well, or before its first launcher exposure has been calm.',stop:'If the dog flinches at the launcher or loses interest, go back to planted birds.'},
+ {h:'Steady while you flush',s:'Check cord on. Only once Holzinger says the dog is ready.',c:'You flush. The cord anchors the dog. Calm praise for standing.',r:'A few birds a session.',ok:'The dog stays put as the bird flies.',x:'Expecting it to carry over. Moore says dogs slip back with a new place or wind.',stop:'If the dog\'s drive drops, go back to plain finds for a while.'}]},
+
+whoa:{t:'Whoa, only if Holzinger started it',vids:['whoa','whoa2'],src:['westback','moore','chestnut'],
+ pre:'WHOA is your field word for stop and stand still. STAY is only for holds at home, like waiting at the door. Ask Holzinger before you start, and use his method if he has one.',
+ steps:[
+ {h:'On a table or barrel',s:'A sturdy table or barrel. West starts here because the dog looks to you for guidance off the ground.',c:'Say "whoa" once and set the dog\'s feet. A hand under the belly if needed. Release with FREE.',r:'5 a session.',ok:'Stands 10 seconds without moving its feet.',x:'Using whoa as a punishment.',stop:'If the dog panics on the table, lift it down and try a lower surface.'},
+ {h:'On the ground',s:'Check cord, at heel.',c:'Walk, stop, say "whoa" once. If the dog steps, put it back on the exact spot. Release with FREE.',r:'5 a session.',ok:'Holds 30 seconds while you walk around it.',x:'Repeating whoa.',stop:'If the dog shuts down, shorten the time.'},
+ {h:'With a bird',s:'Check cord, pigeon in a bag.',c:'Moore stops the dog with whoa, then drops a pigeon from the bag. At home, leave out the blank pistol.',r:'2 or 3 a session.',ok:'The dog stays put as the bird drops.',x:'Starting birds before whoa is solid. West says the dog may blame the birds for the pressure.',stop:'If the dog turns away from birds, stop the whoa work and ask Holzinger.'}]},
+
+retrieve:{t:'Natural retrieve',vids:['retrieve'],src:['cacchio'],
+ pre:'Keep it fun. No force-fetch at home.',
+ steps:[
+ {h:'Hallway retrieve',s:'A hallway with the far doors closed, a tennis ball or small bumper.',c:'Tease the bumper, toss it 10 to 15 feet toward the closed end. When the dog picks it up, call it back happily. Praise and trade for a treat at your hand.',r:'3 to 5 throws, and stop while the dog still wants more.',ok:'Brings it to your hand 4 of 5 times.',x:'Too many throws, or chasing the dog.',stop:'If the dog gets silly or wanders off, take a break and try again tomorrow.'},
+ {h:'Move outside',s:'Yard, bumper.',c:'Same, at 5 yards, then 10. If the dog runs off with it, ignore it and back away a few steps so it comes to you.',r:'3 to 5 throws.',ok:'Brings it all the way back outside.',x:'Using a stern command or chasing.',stop:'If it starts keep-away, go back to the hallway.'},
+ {h:'Birds',s:'A dead pigeon, only once the bumper is solid.',c:'Same as the bumper.',r:'2 or 3 throws.',ok:'Picks it up and brings it back.',x:'Moving to birds too soon, too many treats, or adding gunfire too early.',stop:'If the dog won\'t pick it up, go back to the bumper for a week.'}]},
+
+backing:{t:'Backing another dog\'s point',vids:['backing'],src:['westback','havel'],
+ pre:'Both West and Havel teach whoa first. Don\'t start this until whoa is solid.',
+ steps:[
+ {h:'Use a cutout dog',s:'A plywood dog painted to look like a pointing dog, hidden behind something so the dog can\'t see it at first. Dog on a check cord.',c:'Walk the dog toward it. The instant it sees the cutout, say "whoa". Walk up and stand by it. A helper or the launcher puts a bird up near the cutout. Praise.',r:'3 to 5 a session.',ok:'The dog stops at first sight on its own.',x:'Letting the dog push past to the bird.',stop:'If the dog turns away from the cutout, go back to whoa in the yard.'},
+ {h:'If it doesn\'t stop',s:'Same setup.',c:'Havel takes the dog back to the spot where "whoa" was given and starts again.',r:'As needed.',ok:'The dog stops where you said whoa.',x:'Letting it creep a few steps.',stop:'Same as above.'},
+ {h:'Back a real dog',s:'The steadier of the two dogs on point, the other on a check cord. A helper is useful.',c:'Same as with the cutout.',r:'2 or 3 a session.',ok:'Backs without pressuring the pointing dog.',x:'A dog that steals the point.',stop:'If either dog gets worried, go back to the cutout.'}]},
+
+leaveit:{t:'LEAVE IT (Standing Stone method)',vids:['leaveit'],src:['sskleave'],
+ pre:'You already started LEAVE IT with Standing Stone\'s method, so treat it as a word in progress. Standing Stone teaches it as impulse control: the dog chooses to give up on what it wants and gets paid from your other hand. Use LEAVE IT for food, trash and things around the house, never for birds, bird scent or a point.',
+ steps:[
+ {h:'Closed hand',s:'Indoors, quiet, the dog\'s own kibble in both hands. A clicker or the word YES to mark.',c:'Hold kibble in a closed fist in front of the dog. Let it lick and nibble, and say nothing unless it hurts. The moment it backs away on its own, mark and give one kibble from your other hand. Present the fist again.',r:'A handful of reps in a short session.',ok:'The dog moves away from the fist quickly every time.',x:'Marking late. Mark the moment the dog moves away, not when it has just lost interest. Paying from the hand it is leaving.',stop:'If the dog gets frantic, end on an easy rep and try again later.'},
+ {h:'Open hand',s:'Same setup.',c:'Open your hand so the food is in plain reach. If the dog goes for it, close your hand. Mark the move away and pay from the other hand.',r:'A handful of reps.',ok:'Leaves the open hand alone.',x:'Dropping treats on the floor. Standing Stone keeps food off the ground in obedience sessions so a sporting dog doesn\'t learn to search the ground.',stop:'Two grabs in a row: close the hand again for a few reps.'},
+ {h:'Harder: better food, lower, slower',s:'A high-value treat. Standing Stone uses ham.',c:'Run the same game with the better treat. Then hold it lower, toward the floor. Move slowly, because movement invites the dog in.',r:'A handful of reps.',ok:'Leaves the high-value treat at a low height.',x:'Raising more than one thing at once.',stop:'If the dog keeps going for it, go back to kibble or a higher hand.'},
+ {h:'Add the word',s:'Only once the dog leaves the food reliably.',c:'Say LEAVE IT as the dog starts toward the food. Standing Stone says tone matters more than the word, so use a low, flat voice. Mark the move away and pay from the other hand.',r:'A handful of reps a session.',ok:'Backs off when you say LEAVE IT.',x:'Using the word before the dog understands the game.',stop:'If the word stops working, go back to the open-hand game without it.'}]},
+
+heel:{t:'Heel on the EasyLead',vids:['heel','heelpos','heeldrill'],src:['carterheel','macfheel','smithbryant'],
+ pre:'Heel position: shoulder even with your left leg, facing your way, loose leash, no forging, lagging or crossing in front. Heel is obedience. FREE ends it and sends the dog out to hunt, so keep the two apart and give plenty of free running ahead too. Cue HEEL. Release with FREE and your hand signal.',
+ steps:[
+ {h:'Find the position',s:'Quiet room or yard, EasyLead on, treats in a pouch on your left side. A wall or couch on the dog\'s far side helps keep it straight.',c:'Guide the dog to your left side with the lead or a treat at your leg. Say the heel cue as it lands in place, mark YES and reward right at your leg. Take one step and reward if it\'s still in place. Stop, reset, repeat.',r:'5 to 7 minutes per dog on obedience days.',ok:'Finds the position on the cue and holds it for several steps, then for 30 seconds standing in place.',x:'Holding the treat ahead of your leg, which pulls the dog forward. A tight lead. Repeating the cue.',stop:'If the dog gets frantic or shuts down, end with an easy rep and keep the next session shorter.'},
+ {h:'Move and turn',s:'Same gear. Driveway or yard.',c:'Walk straight lines, then left turns, right turns and about-turns, with changes of speed. Reward often while the dog is in place. When you stop, the dog stops with you. Finish with FREE and let it run.',r:'5 to 7 minutes.',ok:'Walks 50 feet on a loose lead and turns without losing position.',x:'Pulling back on the lead, which only adds tension. Letting the dog drift a body length ahead.',stop:'If it keeps forging, make it easier: shorter lines, more turns, more rewards.'},
+ {h:'Add distractions',s:'One new thing at a time: the other dog tied out nearby, family, other dogs at a distance, new places, good smells.',c:'Same cue and rewards. Start far from the distraction and close in over several sessions.',r:'5 to 7 minutes.',ok:'Holds heel around each distraction, then without constant lead guidance, and for up to 5 minutes.',x:'Adding two new things at once.',stop:'Two lost positions in a row: move farther away.'},
+ {h:'Both dogs together',s:'Only once each dog heels well alone. Use a second handler for the first sessions.',c:'Heel one dog while the other waits nearby, then switch. Then walk both dogs with a handler each, then both with you.',r:'3 to 5 minutes.',ok:'Both keep position with two handlers, then with one, around mild distractions.',x:'Starting this before each dog is solid alone.',stop:'If either dog loses it, go back to one dog at a time.'}]},
+
+gun:{t:'Gunfire with a trainer',vids:['gunmistakes','gunshy'],src:['smedley','morehouse'],
+ pre:'Rosie: only when a trainer judges her comfortable, not by date. No surprise gunfire, ever. The sources don\'t agree on timing: Smedley fires before the bird is thrown, Morehouse fires while the dog chases. Do what Holzinger does.',
+ steps:[
+ {h:'Build the bird game first',s:'A helper, and a wing-clipped pigeon to throw or one on a pole.',c:'Throw the bird so the dog gets an exciting chase. No gun yet.',r:'A few throws.',ok:'The dog is eager every time.',x:'Adding the gun before the game is exciting.',stop:'Not needed yet.'},
+ {h:'Set up with distance',s:'The helper holds the dog on a leash. You stand about 30 yards away with the bird and a blank pistol.',c:'Get the dog\'s attention and throw the bird at an angle so it lands closer to the dog than to you. The helper lets the dog go.',r:'A few throws, adding distance until you are about 50 yards away.',ok:'The dog watches you and runs to the bird eagerly.',x:'Throwing the bird toward yourself.',stop:'Any worry: keep it at this step.'},
+ {h:'Add the shot',s:'Same setup, at the far distance.',c:'Fire in place of calling the dog. Smedley fires first, then throws the bird.',r:'Smedley does only 1 rep a session for a sensitive dog.',ok:'The dog looks toward the shot and is just as eager.',x:'Firing while the dog is already in full chase, which Smedley warns can teach the dog that birds bring the noise.',stop:'If the dog looks worried at setup, turns from the sound or loses eagerness, go back to no gun, then try farther away or with a quieter gun.'},
+ {h:'Come closer slowly',s:'Same setup.',c:'Shorten the distance a little over many sessions.',r:'As the dog stays happy.',ok:'Relaxed at normal gun distance.',x:'Rushing.',stop:'Same signs: step back.'}]}};
+
+/* skills for each of the 24 weeks */
+const WSK=[['ecollar','name','heel','leaveit'],['recall','ecollar','heel','leaveit'],['whistle','name','heel','leaveit'],['checkcord','range','heel'],['checkcord'],['point','checkcord'],['point'],['point','checkcord'],['range'],['point'],['point','whoa'],['point','whoa'],['whistle','range','heel'],['recall','whistle'],['retrieve'],['retrieve'],['gun'],['gun','point'],['retrieve','point'],['point','whoa'],['range','backing','heel'],['backing','whoa','heel'],['point','range'],['point','retrieve','recall']];
+
+const PH=[
+{n:1,name:'Post-Holzinger baseline and home foundation',w:[1,4],dates:'Dec 21 to Jan 17',
+ dos:['Start from Holzinger\'s notes and record a home baseline for each dog','Keep sessions short and end on an easy win','At Horse & Hunt in week 4, share Holzinger\'s notes and agree how to manage Rosie\'s gun exposure'],
+ donts:['No gunfire and no launcher at home in this phase','Don\'t use the collar for any cue the dog doesn\'t already know']},
+{n:2,name:'Bird work consolidation',w:[5,8],dates:'Jan 18 to Feb 14',
+ dos:['Pigeons are the main bird: keep contacts regular and individual','Let each dog find birds with its nose','Keep pheasant contacts at Horse & Hunt, because pheasants run'],
+ donts:['Don\'t force a point or demand steadiness yet','Never stim while a dog is scenting, pointing or on a bird']},
+{n:3,name:'Pointing and steadiness development',w:[9,12],dates:'Feb 15 to Mar 14',
+ dos:['Let the point happen naturally, then build duration a little at a time','Note range, composure and how long each point holds'],
+ donts:['Don\'t use the collar to punish creeping, flushing or chasing','Don\'t push steadiness faster than the dog can handle']},
+{n:4,name:'Control and retrieving',w:[13,16],dates:'Mar 15 to Apr 11',
+ dos:['Keep retrieving positive: praise the pickup and the return','Use only directions the dog already knows'],
+ donts:['No force-fetch without a deliberate professional program','Don\'t let recall work turn into nagging']},
+{n:5,name:'Gunfire reinforcement and teamwork',w:[17,20],dates:'Apr 12 to May 9',
+ dos:['Gunfire is guided by an experienced trainer','Tie every shot to positive bird work','Stop at any avoidance, fear or drop in bird drive'],
+ donts:['Never fire unexpectedly','Don\'t move Rosie ahead because of the calendar']},
+{n:6,name:'Hunting preparation',w:[21,24],dates:'May 10 to June 6',
+ dos:['Check that both dogs hunt without crowding each other','Watch how each dog responds to the other','Test skills in new places and conditions'],
+ donts:['Don\'t drop individual sessions now that paired work starts']}];
+
+const W=[
+['Dec 21 to 27','Post-Holzinger baseline','Holzinger handoff and home baseline recorded per dog','twodog'],
+['Dec 28 to Jan 3','Individual recall','More consistent response in easy settings','recall'],
+['Jan 4 to 10','Whistle and handling foundations','Clear understanding of simple cues','whistle'],
+['Jan 11 to 17','Field manners and first Horse & Hunt bird review','Cooperation and bird interest documented','checkcord'],
+['Jan 18 to 24','Regular individual bird contacts','Interest and confidence maintained','checkcord'],
+['Jan 25 to 31','Pheasant scent and discovery','Uses nose to locate birds','naturalpoint'],
+['Feb 1 to 7','Point observation on birds','Point-like behavior and composure noted','launcher'],
+['Feb 8 to 14','Bird-work review','Individual progress documented','naturalpoint'],
+['Feb 15 to 21','Independent search','Maintains natural, useful range','naturalpoint'],
+['Feb 22 to 28','Natural pointing','More consistent points','launcher'],
+['Mar 1 to 7','Early steadiness foundations','Composure and duration documented','steady'],
+['Mar 8 to 14','Field evaluation','Individual strengths and gaps recorded','steady'],
+['Mar 15 to 21','Handling','Responds to known basic directions','whistle'],
+['Mar 22 to 28','Recall under distraction','Better field response','recall'],
+['Mar 29 to Apr 4','Natural retrieving','Positive pickup and return','retrieve'],
+['Apr 5 to 11','Retrieve evaluation','Individual retrieve profile recorded','retrieve'],
+['Apr 12 to 18','Gun-confidence check','Each dog individually assessed','gunmistakes'],
+['Apr 19 to 25','Gunfire over birds (Rosie only if a trainer judges her comfortable)','Relaxed, positive response','gunmistakes'],
+['Apr 26 to May 2','Bird and retrieve integration','Skills work together','retrieve'],
+['May 3 to 9','Individual field performance','Basic field behavior evaluated','steady'],
+['May 10 to 16','Paired field work','Both hunt without excessive interference','twodog'],
+['May 17 to 23','Backing and cooperation','Responses to the other dog observed','backing'],
+['May 24 to 30','Hunting simulation','Skills transfer to new conditions','naturalpoint'],
+['May 31 to June 6','Final curriculum evaluation','Individual and paired reports completed','steady']];
+
+/* weekday 0=Sun */
+const DAYS=[
+{d:'Sun',who:[],what:'Recovery walk, review notes, update the trackers',min:'10 to 20 min',kind:'rest'},
+{d:'Mon',who:['rosie'],what:'Rosie: individual obedience and recall',min:'10 to 15 min',kind:'ob'},
+{d:'Tue',who:['maggie'],what:'Maggie: individual obedience and recall',min:'10 to 15 min',kind:'ob'},
+{d:'Wed',who:['rosie','maggie'],what:'Both: relaxed field walk, check-ins, handling',min:'15 to 25 min',kind:'walk'},
+{d:'Thu',who:['rosie','maggie'],what:'Individual skill work: alternate or split the dogs',min:'10 to 15 min each',kind:'skill'},
+{d:'Fri',who:[],what:'Rest, play, equipment prep',min:'',kind:'rest'},
+{d:'Sat',who:['rosie','maggie'],what:'Horse & Hunt or a field session',min:'30 to 60 min',kind:'field'}];
+
+const ALWAYS=['Check the collar color on the handheld before every press','Never stim a dog that is scenting, pointing or on a bird','The collar only backs up cues the dog already knows, never punishment for pointing or chasing','No surprise gunfire, ever','Shorten or skip if a dog is tired, stressed, sore, overheated or not engaged'];
+
+const HANDOFF=[
+['h1','Strengths and current level on birds',0],['h2','Current level with gunfire',0],['h3','What to practice at home',0],['h4','What to avoid at home',0],
+['h5','How to keep building Rosie\'s gun comfort',1],['h6','Signs that mean step back with Rosie',1],
+['h7','How to handle creeping, flushing and chasing',0],['h8','How to build steadiness and retrieving without killing desire',0],
+['h11','Did you use any whistle patterns? Write each one down. (He used no set words, so the cue words are yours.)',0],['h9','Readiness signs for the next step',0],['h10','A follow-up checkpoint date',0]];
+
+const D1DOG=[
+{k:'recall',how:'recall',t:'Recall in an easy setting',min:'5 min',vid:'recall',
+ do:['Long line on, in a quiet yard with nothing going on','Let the dog wander off a little, then call once: name plus COME','Reward big the moment the dog reaches you, then let it go again','3 to 5 reps with a short break between'],
+ watch:'Speed, and whether the dog comes all the way in or stops short and drifts off.',
+ rec:'Reps that came all the way in out of the total, and the speed: fast, steady or slow.'},
+{k:'name',how:'name',t:'Response to name',min:'2 min',
+ do:['Wait until the dog is sniffing or looking away','Say the name once, in a normal voice','Reward the head turn or eye contact','5 tries at different moments. Don\'t repeat the name'],
+ watch:'How fast the head turns, and whether the dog holds eye contact or looks away again.',
+ rec:'Quick responses out of 5.'},
+{k:'cues',how:'whistle',t:'Test the cue words they already know',min:'10 min',vid:'whistle',
+ do:['Your words: LEAVE IT, HEEL, COME, SIT, STAY, WHOA, FREE. Holzinger used no set words, so test only the ones each dog already knows: COME for sure, and LEAVE IT as a word in progress since you started it with Standing Stone\'s method. Skip a word you haven\'t taught yet','Quiet yard, dog on the long line, 3 to 10 yards away and not looking at you','Give one cue once. Count about 2 seconds and don\'t repeat it','If the dog knows a whistle for that cue, test it on a later rep the same way','Reward a clean response. If there\'s none, help the dog through it, reward lightly and move on. Test each cue 3 times, mixed up'],
+ watch:'A pass is a response on the first ask within about 2 seconds. A second ask, a slow drift or a half response is not a pass. Teach nothing new today.',
+ rec:'For each word tested, and any whistle separately: passes out of 3. 3 of 3 is solid, 1 or 2 is sometimes, 0 is not yet. Also list the words still to teach.'},
+{k:'range',how:'range',t:'Range and check-ins',min:'10 min',
+ do:['Open, safe field, on a long line or loose if Holzinger said it\'s ready','Walk at a steady pace and don\'t call','Count each time the dog looks back or comes back on its own','Use the Garmin map, or estimate, for how far out the dog goes'],
+ watch:'Hunting out in front vs drifting off, and whether check-ins happen without being called.',
+ rec:'Usual range in yards and the number of check-ins in 10 minutes.'},
+{k:'nose',how:'point',t:'Nose use',min:'5 min',
+ do:['Hide a bumper, with pigeon scent if you have it, in short cover downwind','Bring the dog in from downwind and stay quiet','Let the dog work it out. Don\'t point or help','2 or 3 finds, then stop'],
+ watch:'Nose down vs head up into the wind, working the wind, and giving up.',
+ rec:'Time to each find and the style you saw.'},
+{k:'leash',t:'Leash manners',min:'3 min',
+ do:['Walk about 50 yards on a loose leash','Stop when the leash goes tight. Go on when it\'s slack','Reward the dog at your side','Pass one gate or distraction'],
+ watch:'Pulling, lagging, and what happens at the distraction.',
+ rec:'Pulls rarely, sometimes, or constantly.'},
+{k:'bumper',how:'retrieve',t:'Bumper interest, no pressure',min:'3 min',vid:'retrieve',
+ do:['Tease the bumper a little, then toss it 5 to 10 yards','Let the dog choose what to do','Praise any pickup. Never chase the dog','2 or 3 tosses at most'],
+ watch:'Chases it, picks it up, brings it back, or carries it off.',
+ rec:'Pickup yes or no, and return all the way, partway, or keep-away.'},
+{k:'video',t:'Record a short video',min:'2 min',
+ do:['30 to 60 seconds of recall and range on your phone','Shoot it where you\'ll train later, so you can compare','Save it to an album named for the dog and Day 1'],
+ watch:'Nothing new. This is your before picture.',
+ rec:'Where the video is saved.'}];
+const D1BOTH=[
+{k:'b0',t:'Write down Holzinger\'s handoff',min:'10 min',
+ do:['Open the handoff notes under Gear','Copy his key points for each dog','Note any whistle patterns he used. He used no set words, so the cue words are yours','Fill in the follow-up date'],
+ watch:'Anything he said to avoid at home, above all for Rosie and gunfire.',
+ rec:'His notes, in his words, for each dog.'},
+{k:'b1',t:'Confirm each dog\'s collar color',min:'3 min',vid:'twodog',
+ do:['On the handheld, select one color','Press tone only, never stimulation, and see which dog reacts','Repeat for the other color'],
+ watch:'That the right dog reacts to each color.',
+ rec:'Each dog\'s color, under Gear.'},
+{k:'b2',t:'Check collar fit and batteries',min:'5 min',vid:'pro550',
+ do:['Snug enough to fit two fingers, with contact points touching skin','Battery full on both collars and the handheld','Dial on N until you need it'],
+ watch:'Rubbing or red spots on the neck.',
+ rec:'Fit checked, and battery level on each collar.'},
+{k:'b3',t:'Watch the dogs together',min:'10 min',
+ do:['Walk both dogs in the field without calling','See who leads and whether they split up or stay together','Count check-ins for each dog'],
+ watch:'Interference: one dog following, pushing or distracting the other.',
+ rec:'Range and check-ins for each dog when they work together.'},
+{k:'b4',t:'Note what motivates each dog',min:'5 min',
+ do:['Offer food, a toy, a bumper and praise, one at a time','See which one gets the fastest, keenest response'],
+ watch:'Differences between Rosie and Maggie.',
+ rec:'Each dog\'s rewards ranked from best to least.'},
+{k:'b5',t:'Pick the first 2 or 3 priorities per dog',min:'5 min',
+ do:['Read today\'s notes and Holzinger\'s handoff','Pick the 2 or 3 things that matter most for each dog','Add them to that dog\'s log notes'],
+ watch:'Keep it short. These guide the next few weeks.',
+ rec:'2 or 3 priorities for each dog.'}];
+const VERIFY=[['v1','Write down which color is Rosie and which is Maggie'],['v2','Find where stimulation vs vibration is set'],['v3','Check whether tone goes only to the selected dog'],['v4','Check whether the collars have a beeper or locate tone'],['v5','Both collars paired, charged and fitted']];
+
+/* ---------- dates ---------- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parts=s=>{const a=s.split('-').map(Number);return {y:a[0],m:a[1]-1,d:a[2]}};
+const dayIdx=s=>{const p=parts(s);return Math.round((Date.UTC(p.y,p.m,p.d)-START)/864e5)};
+const dt=s=>{const p=parts(s);return new Date(p.y,p.m,p.d)};
+const fmt=(s,o)=>dt(s).toLocaleDateString(undefined,o||{weekday:'long',month:'long',day:'numeric'});
+const TODAY=ymd(new Date());
+let viewDate=TODAY;
+const info=s=>{const i=dayIdx(s);if(i<0)return {pre:true,i};if(i>=168)return {done:true,i};const w=Math.floor(i/7)+1;const ph=PH.find(p=>w>=p.w[0]&&w<=p.w[1]);return {i,w,ph,wk:W[w-1],wd:dt(s).getDay()}};
+
+/* ---------- storage ---------- */
+const S={logs:[],set:{},mode:'loading'};
+const LK='rm-field-v1';
+let db=null,base='',setPending=0;
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}};
+const lsPut=()=>{try{localStorage.setItem(LK,JSON.stringify({logs:S.logs,set:S.set}))}catch(e){}};
+function storeMsg(){
+  const m={db:'Logs save to your Claude account, so they show up on any device you sign in on.',local:'Logs are saving on this phone only right now.',loading:'Loading your saved logs...'}[S.mode];
+  $('st-store').textContent=m;
+}
+let sq=Promise.resolve(),st=0;
+function saveSet(){
+  setPending=Date.now();
+  if(S.mode!=='db'){lsPut();return}
+  clearTimeout(st);
+  st=setTimeout(()=>{const copy=JSON.parse(JSON.stringify(S.set));sq=sq.then(()=>db.doc(base+'/settings').set(copy)).catch(e=>fail(e))},700);
+}
+function fail(e){
+  const c=e&&e.code||'error';
+  $('st-store').textContent='Saving to your account failed ('+c+'). Check your signal and try again.';
+}
+async function addLog(e){
+  const id='log-'+e.ts;
+  if(S.mode==='db'){await db.doc(base+'/'+id).set(e)}
+  else{S.logs.push(Object.assign({_id:id},e));lsPut();renderData()}
+}
+async function delLog(id){
+  if(S.mode==='db'){await db.doc(base+'/'+id).delete()}
+  else{S.logs=S.logs.filter(x=>x._id!==id);lsPut();renderData()}
+}
+function useLocal(){const d=lsGet();S.logs=d.logs||[];S.set=d.set||{};S.mode='local';storeMsg();renderData(true)}
+
+async function boot(){
+  try{
+    if(!window.claude?.use){useLocal();return}
+    const d=await window.claude.use('db');const u=await window.claude.use('user');
+    if(!d||!u){useLocal();return}
+    const uid=await u.id();
+    if(!uid){useLocal();return}
+    db=d;base='data/users/'+uid;
+    const timer=setTimeout(()=>{if(S.mode==='loading'){$('st-store').textContent='Saved logs are slow to load. Check your signal.'}},10000);
+    db.collection(base).onSnapshot(snap=>{
+      if(!snap.metadata?.fromCache)clearTimeout(timer);
+      const logs=[];let set=null;
+      for(const doc of snap.docs){if(doc.id==='settings')set=doc.data();else if(doc.id.startsWith('log-'))logs.push(Object.assign({_id:doc.id},doc.data()))}
+      S.logs=logs;
+      if(set&&Date.now()-setPending>3000)S.set=JSON.parse(JSON.stringify(set));
+      if(!snap.metadata?.fromCache||S.mode!=='db'){S.mode='db';storeMsg()}
+      renderData();
+    },err=>{clearTimeout(timer);fail(err);if(S.mode==='loading')useLocal()});
+  }catch(e){useLocal()}
+}
+
+/* ---------- small renderers ---------- */
+const vcard=(k,lead)=>{const v=V[k];if(!v)return '';return '<a class="vid" href="https://www.youtube.com/watch?v='+v.id+'">'+'<span class="pl">'+ic('play')+'</span><span>'+(lead?'<em>'+esc(lead)+'</em>':'')+'<b>'+esc(v.t)+'</b><small>'+esc(v.ch)+(v.len?' · '+v.len:'')+'</small>'+(v.note?'<small>'+esc(v.note)+'</small>':'')+'</span></a>'};
+const cues=(dos,donts)=>'<ul class="cues">'+dos.map(t=>'<li><span class="k do">Do</span><span>'+esc(t)+'</span></li>').join('')+donts.map(t=>'<li><span class="k no">Don\'t</span><span>'+esc(t)+'</span></li>').join('')+'</ul>';
+const col=k=>esc((S.set.colors||{})[k]||'');
+const ck=(key,label,checked)=>'<label class="chk"><input type="checkbox" data-k="'+esc(key)+'"'+(checked?' checked':'')+'><span>'+label+'</span></label>';
+const stepState=(date,dog)=>{try{return JSON.parse(localStorage.getItem('rm-steps-'+date+'-'+dog)||'{}')}catch(e){return {}}};
+const stepPut=(date,dog,o)=>{try{localStorage.setItem('rm-steps-'+date+'-'+dog,JSON.stringify(o))}catch(e){}};
+
+function step(n,title,body,date,dog){
+  const s=stepState(date,dog);const done=!!s[n];
+  return '<details class="step"'+(done?' data-done':'')+'><summary><span class="n">'+n+'</span><span class="t">'+title+'</span>'+ic('chev','i ch')+'</summary><div class="sb">'+body+
+  '<label class="chk"><input type="checkbox" data-step="'+n+'" data-date="'+date+'" data-dog="'+dog+'"'+(done?' checked':'')+'><span>Done</span></label></div></details>';
+}
+
+const HZ='Cue words: LEAVE IT, HEEL, COME, SIT, STAY, WHOA, FREE (with your hand signal). Same word every time, from everyone who handles the dogs.';
+const CUEW=[['LEAVE IT','Leave that alone.'],['HEEL','Walk at your left leg.'],['COME','Come straight to you. Used in place of HERE.'],['SIT','Sit.'],['STAY','Hold at home, like waiting at the door. Not used in the field.'],['WHOA','The field stop: stop and stand still, in the field and on birds.'],['FREE','Released to run and hunt. Give your hand signal with it. Replaces "go ahead".']];
+const cueCard=()=>'<div class="card"><h3>Your cue words</h3><ul class="cues">'+CUEW.map(([k,t])=>'<li><span class="k do" style="background:var(--band)">'+k+'</span><span>'+esc(t)+'</span></li>').join('')+'</ul><p class="note">Holzinger used no set words, so these are yours. Everyone who handles the dogs uses the same words.</p></div>';
+function howto(k,lead){
+  const H=HOWTO[k];if(!H)return '';
+  const L=[['s','Setup and gear'],['c','Cue and reward'],['r','Reps'],['ok','Move on when'],['x','Common mistakes'],['stop','Stop or step back']];
+  return '<details class="how"><summary>'+ic('chev','i ch')+'<span>'+(lead?esc(lead)+': ':'How to teach it: ')+esc(H.t)+'</span></summary><div class="hb">'+
+   '<p class="sm">'+esc(HZ)+'</p>'+(H.pre?'<p class="sm"><b>'+esc(H.pre)+'</b></p>':'')+
+   H.steps.map((x,i)=>'<div class="hs"><h4>'+(i+1)+'. '+esc(x.h)+'</h4><dl>'+L.map(([f,l])=>'<dt>'+l+'</dt><dd>'+esc(x[f])+'</dd>').join('')+'</dl></div>').join('')+
+   H.vids.map(v=>vcard(v,'Watch first')).join('')+(H.nov?'<p class="note">'+esc(H.nov)+'</p>':'')+
+   '<p class="src">Method from: '+H.src.map(s=>'<a href="'+SRC[s][1]+'">'+esc(SRC[s][0])+'</a>').join('; ')+'. Rep counts and pass marks are starting points; where a source gives none, they\'re mine.</p></div></details>';
+}
+function d1step(x,n,key,live){
+  const done=live&&(S.set.day1||{})[key];
+  return '<details class="step"'+(done?' data-done':'')+'><summary><span class="n">'+n+'</span><span class="t">'+esc(x.t)+' <span class="pill">'+x.min+'</span></span>'+ic('chev','i ch')+'</summary><div class="sb">'+
+   '<ul>'+x.do.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>'+
+   '<p><b>Watch for:</b> '+esc(x.watch)+'</p><p><b>Write down:</b> '+esc(x.rec)+'</p>'+(x.vid?vcard(x.vid,'Watch first'):'')+(x.how?howto(x.how,'For the weeks after Day 1'):'')+
+   (live?ck('d1:'+key,'Done',done):'')+'</div></details>';
+}
+function day1Block(live){
+  const extra={rosie:'<p class="sm"><b>Rosie:</b> no gunfire anywhere near her today. If shooting starts nearby, move her away calmly and end on something easy.</p>',
+               maggie:'<p class="sm"><b>Maggie:</b> he gets extra recall work in the coming weeks, so note exactly where his recall breaks down.</p>'};
+  let h='<div class="alert"><b>Day 1 is observation only.</b> No gunfire and no launcher. Watch, write it down, and keep it easy.</div>'+cueCard();
+  for(const dog of ['rosie','maggie']){const D=DOGS[dog];h+='<div class="card dog '+D.cls+'"><h3>'+D.name+'</h3>'+extra[dog]+D1DOG.map((x,i)=>d1step(x,i+1,dog+'-'+x.k,live)).join('')+'<a class="btn" href="#log" data-logdog="'+dog+'" style="margin-top:8px">'+ic('journal')+' Log '+D.name+'\'s baseline</a></div>'}
+  h+='<div class="card"><h3>Both dogs</h3>'+D1BOTH.map((x,i)=>d1step(x,i+1,x.k,live)).join('')+'</div>';
+  return h;
+}
+
+function dogCard(dog,inf,date){
+  const D=DOGS[dog],day=DAYS[inf.wd],wk=inf.wk,c=col(dog);
+  let main;
+  if(day.kind==='ob')main='<p><b>Obedience and recall, '+day.min+'.</b> Tie it to this week\'s focus where it fits.'+(WSK[inf.w-1].indexOf('heel')>=0?' About 5 to 7 minutes of it is heel.':'')+'</p>';
+  else if(day.kind==='walk')main='<p><b>Relaxed field walk with both dogs.</b> Reward check-ins and use simple handling cues. Note each dog\'s range.</p>';
+  else if(day.kind==='field')main='<p><b>Horse & Hunt or a field session, '+day.min+'.</b> Work '+D.her+' one at a time on birds.</p>';
+  else main='<p><b>Individual skill work, '+day.min+'.</b></p>';
+  main+='<p>This week: <b>'+esc(wk[1])+'</b><br><span class="mut">Target: '+esc(wk[2])+'</span></p>'+vcard(wk[3],'Watch first');
+  let sk=WSK[inf.w-1].slice();if(day.kind==='walk'&&sk.indexOf('range')<0)sk.unshift('range');
+  main+=sk.filter(k=>!(k==='gun'&&dog==='rosie')).map(k=>howto(k)).join('');
+  if(dog==='rosie'&&sk.indexOf('gun')>=0)main+=howto('gun','Rosie, only with a trainer');
+  if(inf.w===17||inf.w===18){if(dog==='rosie')main+=vcard('gunshy','For Rosie');}
+  const extra=dog==='maggie'
+    ?'<p>Give Maggie <b>extra individual recall reps</b> at easy distances. Pay well for fast returns.</p>'+vcard('recall','Watch first')+howto('recall')
+    :'<p>Keep Rosie\'s recall sharp, but don\'t treat it as finished. A few easy reps, well rewarded.</p>'+howto('recall');
+  return '<div class="card dog '+D.cls+'"><h3>'+D.name+'</h3><p class="mut sm">'+(c?'Collar color: '+c:'Collar color not set yet. Add it under Gear.')+'</p>'+
+   step(1,'Gear check','<ul><li>Select '+D.name+'\'s color'+(c?' ('+c+')':'')+' on the handheld.</li><li>Check collar fit, battery and contact points.</li><li>Keep the dial on N (keys locked) until you need it.</li></ul>'+vcard('twodog','Watch first'),date,dog)+
+   step(2,'Warm up and settle','<p>Let '+D.her+' sniff and settle for a few minutes before you ask for anything.</p>',date,dog)+
+   step(3,'Main skill',main,date,dog)+
+   step(4,D.name+'\'s extra',extra,date,dog)+
+   step(5,'End on an easy win','<p>Finish with something '+D.she+' already does well, then stop while '+D.she+' still wants more.</p>',date,dog)+
+   step(6,'Log it','<p>Record it right away while it\'s fresh.</p><a class="btn" href="#log" data-logdog="'+dog+'">'+ic('journal')+' Log '+D.name+'</a>',date,dog)+
+  '</div>';
+}
+
+function rosieGun(){
+  return '<div class="card dog ro"><h3>Rosie and gunfire</h3><p>Rosie moves ahead only when a trainer judges her comfortable, not by date.</p>'+
+  cues(['Keep gunfire tied to good bird work, at a distance she accepts calmly','Write down every exposure: distance, setting, response','Control her exposure to other hunters\' shooting at Horse & Hunt'],
+       ['Don\'t keep going if she avoids, looks back at the shot, leaves the bird or loses drive. Step back and get trainer input'])+vcard('gunshy','Watch first')+'</div>';
+}
+
+function handoffBlock(){
+  const h=S.set.handoff||{},c=h.checks||{},n=h.notes||{};
+  const done=HANDOFF.reduce((a,x)=>a+(x[2]?(c[x[0]+'r']?1:0):((c[x[0]+'r']?1:0)+(c[x[0]+'m']?1:0))),0);
+  const total=HANDOFF.reduce((a,x)=>a+(x[2]?1:2),0);
+  return '<div class="card" id="handoff"><h3>Friday handoff with Holzinger</h3><p class="mut sm" id="ho-count">'+done+' of '+total+' covered</p>'+
+  HANDOFF.map(x=>'<div class="ent"><b>'+esc(x[1])+'</b><div class="row">'+ck('ho:'+x[0]+'r','Rosie',c[x[0]+'r'])+(x[2]?'':ck('ho:'+x[0]+'m','Maggie',c[x[0]+'m']))+'</div></div>').join('')+
+  '<p><label for="ho-r"><b>Notes for Rosie</b></label></p><textarea id="ho-r" data-n="rosie">'+esc(n.rosie)+'</textarea>'+
+  '<p><label for="ho-m"><b>Notes for Maggie</b></label></p><textarea id="ho-m" data-n="maggie">'+esc(n.maggie)+'</textarea>'+
+  '<p><label for="ho-f"><b>Follow-up checkpoint date</b></label></p><input type="date" id="ho-f" data-n="follow" value="'+esc(n.follow)+'">'+
+  '<p class="note">These save as you go.</p></div>';
+}
+
+/* ---------- views ---------- */
+function header(){
+  const inf=info(TODAY);
+  if(inf.pre){const d=-inf.i;$('hsub').textContent='Day 1 is Monday, December 21 · '+d+' day'+(d===1?'':'s')+' to go';$('hbar').style.width='0'}
+  else if(inf.done){$('hsub').textContent='Program complete · final review June 7';$('hbar').style.width='100%'}
+  else{$('hsub').textContent='Week '+inf.w+' of 24 · Phase '+inf.ph.n+': '+inf.ph.name;$('hbar').style.width=(inf.i/168*100).toFixed(1)+'%'}
+}
+
+function today(){
+  const inf=info(viewDate);
+  let h='<div class="row" style="margin-top:14px"><label for="pv" class="mut sm" style="flex:none">Show plan for</label><input type="date" id="pv" value="'+viewDate+'" style="flex:1;max-width:220px">'+(viewDate!==TODAY?'<button class="btn ghost" id="pv-today" type="button">Back to today</button>':'')+'</div>';
+  h+='<h2>'+esc(fmt(viewDate))+'</h2>';
+  if(inf.pre){
+    const d=-inf.i;
+    h+='<div class="card"><div class="row"><span class="big">'+d+'</span><span><b>day'+(d===1?'':'s')+' until Day 1</b><br>Monday, December 21</span></div><p>Training at home starts on Day 1. Until then, use the handoff checklist below and get the gear ready.</p></div>';
+    h+='<div class="alert"><b>Before Day 1:</b> charge both collars, pair them, and set each dog\'s color under Gear.</div>';
+    h+=handoffBlock();
+    h+='<h2>Day 1 preview</h2><p class="mut sm">Monday, December 21. Tap any step for the how-to.</p>'+day1Block(false);
+  }else if(inf.done){
+    h+='<div class="card"><h3>Final review</h3><p>The 24 weeks finished on Sunday, June 6. Monday, June 7 is the final review: compare each dog\'s scores under Progress with the Day 1 baseline and plan the hunting season.</p></div>';
+  }else{
+    const day=DAYS[inf.wd];
+    h+='<div class="card"><p class="mut sm">Week '+inf.w+' of 24 · Phase '+inf.ph.n+' · '+esc(inf.wk[0])+'</p><h3>'+(inf.i===0?'Day 1: home baseline for both dogs':esc(day.what))+'</h3>'+(day.min&&inf.i!==0?'<p class="mut">'+day.min+'</p>':'')+'</div>';
+    if(inf.i===0){
+      h+='<h2>Day 1: observation</h2>'+day1Block(true);
+    }
+    if(day.who.length&&inf.i!==0)h+=day.who.map(d=>dogCard(d,inf,viewDate)).join('');
+    if(!day.who.length){
+      h+='<div class="card"><p>'+(inf.wd===5?'Rest day. Play, then charge both collars and pack for Saturday.':'Recovery walk, then review this week\'s notes under Progress.')+'</p>'+(inf.wd===0?'<a class="btn ghost" href="#progress">'+ic('chart')+' Open progress</a>':'')+'</div>';
+    }
+    if((inf.wd===6&&inf.i!==0)||inf.ph.n===5)h+=rosieGun();
+    h+='<h2>Every session</h2><div class="card">'+cues(['Check the collar color on the handheld before every press','Use the collar only to back up cues the dog already knows'],['Never stim a dog that is scenting, pointing or on a bird','Never use the collar as punishment for pointing or chasing','No surprise gunfire, ever','Don\'t push a dog that is tired, stressed, sore, overheated or not engaged: shorten or skip'])+'</div>';
+    h+='<h2>Phase '+inf.ph.n+' cues</h2><div class="card"><p class="mut sm">'+esc(inf.ph.name)+'</p>'+cues(inf.ph.dos,inf.ph.donts)+'</div>';
+  }
+  $('v-today').innerHTML=h;
+}
+
+function stats(dog){
+  const L=S.logs.filter(x=>x.dog===dog).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+  const sk=SKILLS.map(([k,l])=>{const v=L.map(x=>x.scores&&x.scores[k]).filter(n=>typeof n==='number');const a=v.slice(0,4),b=v.slice(4,8);const av=a.length?a.reduce((s,n)=>s+n,0)/a.length:null;const bv=b.length?b.reduce((s,n)=>s+n,0)/b.length:null;return {k,l,av,bv,n:v.length}});
+  return {L,sk,gun:L.filter(x=>x.gun&&x.gun.r&&x.gun.r!=='na')};
+}
+const HEELTR=[['Position',[['p1','Finds heel position on the cue'],['p2','Holds position 30 seconds']]],
+['Moving',[['m1','Walks 50 feet on a loose lead'],['m2','Keeps position through left, right and about-turns'],['m3','Keeps position through speed changes'],['m4','Stops when you stop']]],
+['Distractions',[['d1','Around the other dog'],['d2','Around family'],['d3','Around other dogs at a distance'],['d4','In new places']]],
+['Advanced',[['a1','Heels without constant lead guidance'],['a2','Answers the heel cue right away'],['a3','Holds heel for 5 minutes'],['a4','Walks with the other dog, two handlers'],['a5','Walks with the other dog, one handler'],['a6','Goes from HEEL to FREE cleanly']]]];
+function heelTracker(dog){
+  const t=(S.set.heel||{})[dog]||{};const all=HEELTR.reduce((a,g)=>a+g[1].length,0);const n=HEELTR.reduce((a,g)=>a+g[1].filter(x=>t[x[0]]).length,0);
+  return '<h3 style="margin-top:16px;font-size:20px;color:var(--ink)">Heel tracker</h3><p class="mut sm" id="hl-n-'+dog+'">'+n+' of '+all+'</p>'+HEELTR.map(([g,items])=>'<p class="sm"><b>'+g+'</b></p>'+items.map(([k,l])=>ck('hl:'+dog+'.'+k,esc(l),t[k])).join('')).join('');
+}
+function progress(){
+  let h='<h2>Progress</h2><p class="mut sm">Bars show the average of the last 4 scored sessions for each skill.</p><div class="grid2">';
+  for(const dog of ['rosie','maggie']){
+    const D=DOGS[dog],s=stats(dog);
+    h+='<div class="card dog '+D.cls+'"><h3>'+D.name+'</h3><p class="mut">'+s.L.length+' session'+(s.L.length===1?'':'s')+' logged</p>';
+    h+=s.sk.map(x=>{
+      if(x.av===null)return '<div class="sk"><div class="lab"><span>'+x.l+'</span><span class="mut sm">not scored yet</span></div><div class="tr"><i style="width:0"></i></div></div>';
+      let tr='';if(x.bv!==null){const d=x.av-x.bv;tr=Math.abs(d)<0.1?' · steady':(d>0?' · up ':' · down ')+(Math.abs(d)<0.1?'':Math.abs(d).toFixed(1))}
+      return '<div class="sk"><div class="lab"><span>'+x.l+'</span><span>'+x.av.toFixed(1)+' of 5<span class="mut sm">'+tr+'</span></span></div><div class="tr"><i style="width:'+(x.av/5*100).toFixed(0)+'%"></i></div></div>'}).join('');
+    h+='<h3 style="margin-top:16px;font-size:20px;color:var(--ink)">Gunfire log</h3>'+(s.gun.length?s.gun.map(x=>'<div class="ent sm"><b>'+esc(fmt(x.date,{month:'short',day:'numeric'}))+'</b> · '+esc(x.gun.r)+(x.gun.d?' · '+esc(x.gun.d):'')+'</div>').join(''):'<p class="mut sm">No gunfire logged.</p>');
+    h+=heelTracker(dog)+'</div>';
+  }
+  $('v-progress').innerHTML=h+'</div>';
+}
+
+function plan(){
+  const inf=info(TODAY);const cw=inf.w||0;
+  let h='<h2>Weekly rhythm</h2><div class="card"><ul class="days">'+[1,2,3,4,5,6,0].map(i=>{const d=DAYS[i];return '<li'+(inf.wd===i?' class="now"':'')+'><b>'+d.d+'</b><span>'+esc(d.what)+(d.min?' <span class="mut">('+d.min+')</span>':'')+'</span></li>'}).join('')+'</ul><p class="note">Shorten or skip if a dog is tired, stressed, sore, overheated or not engaged.</p></div>';
+  h+='<h2>Cue words</h2>'+cueCard()+'<h2>Every session</h2><div class="card"><ol><li>Warm up and let the dog settle.</li><li>Work on one main skill.</li><li>Give each dog individual attention.</li><li>Finish with an easy success.</li><li>Log it right away.</li></ol></div>';
+  for(const p of PH){
+    h+='<h2>Phase '+p.n+'</h2><div class="card"><h3>'+esc(p.name)+'</h3><p class="mut sm">Weeks '+p.w[0]+' to '+p.w[1]+' · '+p.dates+'</p>';
+    for(let w=p.w[0];w<=p.w[1];w++){const x=W[w-1],v=V[x[3]];h+='<div class="wk'+(w===cw?' now':'')+'"><span class="no">'+w+'</span><div><b>'+esc(x[1])+'</b>'+(w===cw?' <span class="pill">This week</span>':'')+'<br><span class="mut sm">'+esc(x[0])+' · '+esc(x[2])+'</span><br><a href="https://www.youtube.com/watch?v='+v.id+'">Video: '+esc(v.t)+'</a>'+WSK[w-1].map(k=>howto(k)).join('')+'</div></div>'}
+    if(p.n===5)h+='<p class="note">Rosie follows her own gunfire track. See the Rosie card on Today.</p>';
+    h+='</div>';
+  }
+  h+='<div class="card"><h3>Final review</h3><p>Monday, June 7, 2027.</p></div>';
+  $('v-plan').innerHTML=h;
+}
+
+function videos(){
+  const G=[['E-collar and the PRO 550 Plus',['pro550','twodog','ecollar']],['Heel and LEAVE IT',['heel','heelpos','heeldrill','leaveit']],['Recall, whistle and range',['recall','whistle','range']],['Birds and pointing',['checkcord','naturalpoint','launcher','launchdemo','steady','whoa','whoa2']],['Retrieving',['retrieve']],['Gunfire',['gunmistakes','gunshy']],['Two dogs together',['backing']],['Background listening',['podcast']]];
+  let h='<h2>Video library</h2><p class="mut sm">Each one was checked by title, channel and description. Opens in YouTube.</p>';
+  h+=G.map(([t,ks])=>'<div class="card"><h3>'+t+'</h3>'+ks.map(k=>vcard(k)).join('')+'</div>').join('');
+  h+='<h2>ChatGPT\'s original list</h2><div class="card"><ul class="cues">'+
+  [['Kept','Positive e-collar conditioning, Whitewater Gundogs'],['Kept','Check cord on birds, Dogs Unlimited LLC'],['Moved','Mark Payton on wild birds is a 1.5-hour podcast, now under Background listening'],['Reference','Club de l\'Epagneul Breton of the US training page: a list of videos, not one lesson'],['Reference','Diamond Bird Dogs online course: paid ($550)'],['Dropped','Gun Dog magazine article: the page didn\'t load']]
+  .map(([k,t])=>'<li><span class="k '+(k==='Kept'?'do':'no')+'">'+k+'</span><span>'+esc(t)+'</span></li>').join('')+'</ul></div>';
+  $('v-videos').innerHTML=h;
+}
+
+function gear(){
+  const c=S.set.colors||{},vf=S.set.verify||{};
+  let h='<h2>Collar colors</h2><div class="card"><p class="mut sm">Saved for the Today steps.</p>'+
+  '<p><label for="col-r"><b>Rosie</b></label></p><input type="text" id="col-r" data-col="rosie" value="'+esc(c.rosie)+'" placeholder="e.g. orange">'+
+  '<p><label for="col-m"><b>Maggie</b></label></p><input type="text" id="col-m" data-col="maggie" value="'+esc(c.maggie)+'" placeholder="e.g. green"></div>';
+  h+='<h2>Garmin PRO 550 Plus</h2><div class="card"><ul class="cues">'+[
+   ['Dogs','Up to 3 collars per handheld. Each collar is paired to a color. The dog toggle picks the color, and the training keys act on that collar only.'],
+   ['Level','The dial sets the level, 6 levels, kept per collar. Bottom key low, top key medium, both keys high.'],
+   ['Modes','M momentary. C continuous, up to 10 seconds. A accessory light: top key on, bottom key off.'],
+   ['Tone','The tone key works in every mode. Vibration can be used in place of stimulation.'],
+   ['Lock','Dial on N locks the training keys.'],
+   ['Range','GPS tracking reaches more than 2 miles.']].map(([k,t])=>'<li><span class="k do" style="background:var(--band)">'+k+'</span><span>'+t+'</span></li>').join('')+'</ul>'+
+   '<p class="sm">From <a href="https://www8.garmin.com/manuals/webhelp/pro550plus/EN-US/Pro_550_Plus_OM_EN-US.pdf">Garmin\'s owner\'s manual</a>.</p>'+vcard('pro550','Watch first')+vcard('twodog','Two dogs on one handheld')+'</div>';
+  h+='<h2>Check on your unit</h2><div class="card">'+VERIFY.map(([k,t])=>ck('vf:'+k,esc(t),vf[k])).join('')+'</div>';
+  h+='<h2>Cue words</h2>'+cueCard();
+  h+='<h2>Open questions</h2><div class="card"><ol><li><b>Holzinger\'s written handoff.</b> The course ended Friday, December 18. Fill in the handoff checklist below with what he told you, and any whistle patterns he used.</li><li><b>Rosie and gunfire at Horse & Hunt.</b> It\'s an active shooting preserve. Ask about quiet days or times, a separate area, and distance.</li></ol></div>';
+  h+='<h2>Bird launcher</h2><div class="card"><p><b>SportDOG remote launcher, owned.</b></p><p>It runs on its own SportDOG launcher remote, not the Garmin PRO 550 Plus. SportDOG says some of its e-collar handhelds, the SD-825 among them, can also run one launcher receiver.</p>'+cues(['Get hands-on instruction before the first launch','Work one dog at a time'],['Never aim the launcher at a dog','Don\'t combine a dog\'s first launcher exposure with gunfire'])+vcard('launcher','Watch first')+'</div>';
+  h+='<h2>Holzinger handoff</h2>'+handoffBlock();
+  $('v-gear').innerHTML=h;
+}
+
+function recent(){
+  const L=S.logs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0)).slice(0,10);
+  if(!L.length){$('lg-recent').innerHTML='<p class="mut">No sessions logged yet.</p>';return}
+  $('lg-recent').innerHTML=L.map(x=>{const D=DOGS[x.dog]||{name:'?',cls:''};const sc=SKILLS.filter(([k])=>x.scores&&typeof x.scores[k]==='number').map(([k,l])=>l+' '+x.scores[k]).join(' · ');
+   return '<div class="ent"><div class="row" style="justify-content:space-between"><b style="color:var(--'+(D.cls||'ink')+')">'+D.name+'</b><span class="mut sm">'+esc(fmt(x.date||TODAY,{weekday:'short',month:'short',day:'numeric'}))+' · '+esc(x.loc)+'</span></div>'+
+   (sc?'<div class="sm">'+sc+'</div>':'')+(x.gun&&x.gun.r&&x.gun.r!=='na'?'<div class="sm">Gunfire: '+esc(x.gun.r)+(x.gun.d?', '+esc(x.gun.d):'')+'</div>':'')+(x.min?'<div class="sm">'+x.min+' min</div>':'')+(x.well?'<p class="sm"><b>Went well:</b> '+esc(x.well)+'</p>':'')+(x.work?'<p class="sm"><b>Needs work:</b> '+esc(x.work)+'</p>':'')+(x.next?'<p class="sm"><b>Next:</b> '+esc(x.next)+'</p>':'')+(x.notes?'<p class="sm">'+esc(x.notes)+'</p>':'')+
+   '<button class="btn ghost" type="button" data-del="'+esc(x._id)+'" style="min-height:44px;font-size:15px">Delete</button></div>'}).join('');
+}
+
+/* ---------- routing ---------- */
+const TABS=[['today','Today','home'],['log','Log','journal'],['progress','Progress','chart'],['plan','Plan','list'],['videos','Videos','play'],['gear','Gear','whistle']];
+$('nav').innerHTML=TABS.map(([k,l,i])=>'<a href="#'+k+'" data-tab="'+k+'">'+ic(i)+l+'</a>').join('');
+const R={today,progress,plan,videos,gear,log:recent};
+let cur='today';
+function route(){
+  const k=(location.hash||'#today').slice(1);cur=R[k]?k:'today';
+  for(const [t] of TABS){$('v-'+t).classList.toggle('hide',t!==cur);const a=document.querySelector('[data-tab="'+t+'"]');if(t===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  R[cur]();window.scrollTo(0,0);
+}
+function renderData(force){
+  const a=document.activeElement;
+  if(!force&&a&&/INPUT|TEXTAREA/.test(a.tagName)&&$('v-'+cur).contains(a))return;
+  recent();if(cur!=='log')R[cur]();
+}
+
+/* ---------- log form ---------- */
+$('lg-scores').innerHTML=SKILLS.map(([k,l])=>'<fieldset><legend>'+l+'</legend><div class="seg">'+['n/a',1,2,3,4,5].map((v,i)=>'<input type="radio" name="s-'+k+'" id="lg-s-'+k+'-'+i+'" value="'+i+'"'+(i===0?' checked':'')+'><label for="lg-s-'+k+'-'+i+'">'+v+'</label>').join('')+'</div></fieldset>').join('');
+$('lg-date').value=TODAY;
+$('logf').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const f=$('logf'),val=n=>(f.querySelector('input[name="'+n+'"]:checked')||{}).value;
+  const scores={};for(const [k] of SKILLS){const v=Number(val('s-'+k));scores[k]=v>0?v:null}
+  const e={dog:val('dog'),date:$('lg-date').value||TODAY,loc:val('loc'),scores,gun:{r:val('gun'),d:$('lg-gdist').value.trim()},notes:$('lg-notes').value.trim(),min:Number($('lg-min').value)||null,well:$('lg-well').value.trim(),work:$('lg-work').value.trim(),next:$('lg-next').value.trim(),ts:Date.now()};
+  const btn=$('lg-save');btn.disabled=true;$('lg-msg').textContent='Saving...';
+  try{await addLog(e);const dog=e.dog;f.reset();$('lg-date').value=TODAY;$(dog==='maggie'?'lg-dog-m':'lg-dog-r').checked=true;$('lg-msg').textContent='Saved '+DOGS[dog].name+'\'s session.'}
+  catch(err){$('lg-msg').textContent='That didn\'t save ('+(err&&err.code||'error')+'). Your entry is still here, so try again.'}
+  btn.disabled=false;
+});
+
+/* ---------- events ---------- */
+let armed=null,armT=0;
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-logdog],[data-del],#pv-today');if(!t)return;
+  if(t.id==='pv-today'){viewDate=TODAY;today();return}
+  if(t.dataset.logdog){$(t.dataset.logdog==='maggie'?'lg-dog-m':'lg-dog-r').checked=true;return}
+  if(t.dataset.del){
+    if(armed!==t.dataset.del){armed=t.dataset.del;t.textContent='Tap again to delete';clearTimeout(armT);armT=setTimeout(()=>{armed=null;recent()},4000);return}
+    armed=null;delLog(t.dataset.del).catch(fail);
+  }
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='pv'){viewDate=t.value||TODAY;today();return}
+  if(t.dataset.step){const o=stepState(t.dataset.date,t.dataset.dog);o[t.dataset.step]=t.checked;stepPut(t.dataset.date,t.dataset.dog,o);const d=t.closest('details');if(t.checked){d.setAttribute('data-done','');d.open=false}else d.removeAttribute('data-done');return}
+  const k=t.dataset.k;
+  if(k){
+    const [g,id]=k.split(':');
+    if(g==='ho'){S.set.handoff=S.set.handoff||{};S.set.handoff.checks=Object.assign({},S.set.handoff.checks,{[id]:t.checked});const n=$('ho-count');if(n){const c=S.set.handoff.checks;const done=HANDOFF.reduce((a,x)=>a+(x[2]?(c[x[0]+'r']?1:0):((c[x[0]+'r']?1:0)+(c[x[0]+'m']?1:0))),0);n.textContent=done+' of '+HANDOFF.reduce((a,x)=>a+(x[2]?1:2),0)+' covered'}}
+    if(g==='hl'){const [dg,it]=id.split('.');S.set.heel=Object.assign({},S.set.heel);S.set.heel[dg]=Object.assign({},S.set.heel[dg],{[it]:t.checked});const n=$('hl-n-'+dg);if(n){const tt=S.set.heel[dg];n.textContent=HEELTR.reduce((a,g)=>a+g[1].filter(x=>tt[x[0]]).length,0)+' of '+HEELTR.reduce((a,g)=>a+g[1].length,0)}}
+    if(g==='vf')S.set.verify=Object.assign({},S.set.verify,{[id]:t.checked});
+    if(g==='d1')S.set.day1=Object.assign({},S.set.day1,{[id]:t.checked});
+    if(g==='d1'){const d=t.closest('details');if(d){if(t.checked){d.setAttribute('data-done','');d.open=false}else d.removeAttribute('data-done')}}
+    saveSet();return;
+  }
+  if(t.dataset.n){S.set.handoff=S.set.handoff||{};S.set.handoff.notes=Object.assign({},S.set.handoff.notes,{[t.dataset.n]:t.value});saveSet();return}
+  if(t.dataset.col){S.set.colors=Object.assign({},S.set.colors,{[t.dataset.col]:t.value.trim()});saveSet();return}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.n){S.set.handoff=S.set.handoff||{};S.set.handoff.notes=Object.assign({},S.set.handoff.notes,{[t.dataset.n]:t.value});saveSet()}
+  if(t.dataset.col){S.set.colors=Object.assign({},S.set.colors,{[t.dataset.col]:t.value.trim()});saveSet()}
+});
+addEventListener('hashchange',route);
+
+header();route();storeMsg();boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#logf input,#logf textarea,#logf select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
