@@ -217,6 +217,7 @@ leaveit:{id:'PErOsMtMeC4',t:'Teach Your Dog Impulse Control Today',ch:'Standing 
 heel:{id:'qIzc-piF7TE',t:'Teach Your Dog To Heel In Less Than 10 Minutes',ch:'Standing Stone Kennels',len:'10:56',note:'Uses the EasyLead.'},
 heelpos:{id:'fdD7ibkW6qY',t:'Teach Your Dog Proper Heeling Position',ch:'Standing Stone Kennels',len:'21:00'},
 heeldrill:{id:'iOMCaWAs5Jw',t:'Teach Your Dog To Heel With This Simple Daily Drill',ch:'Standing Stone Kennels',len:'12:07'},
+quarter:{id:'eztmLFE6gSA',t:'Teach Dog to Quarter and Cast',ch:'DogBoneHunter (Jeremy Moore)',len:'4:54',note:'Checked by title, channel and description.'},
 whoa2:{id:'ZLnAKB3qtlA',t:'Teach Whoa In Four Minutes',ch:'Mark Payton Gundogs',len:'4:00',note:'Ask your trainer before starting a whoa program.'},
 podcast:{id:'TciHvlEb8aw',t:'What Wild Birds Teach a Pointing Dog with Mark Payton',ch:'Birdshot Podcast',len:'1:35:31',note:'A long podcast, good for background listening.'}};
 
@@ -233,6 +234,8 @@ westback:['Bob West, Gun Dog magazine: teaching bird dogs backing','https://www.
 havel:['Jerry Havel, Pineridge Grouse Camp, Royal Canin Sporting Dog: training a pointing dog to honor','https://prd-sportingdog-cm-01.royalcanin.com/training/how-to-train-a-pointing-dog-to-honor'],
 cacchio:['Jerry Ray Cacchio, Gun Dog magazine: simple steps to teaching the retrieve','https://www.gundogmag.com/editorial/simple-steps-teaching-retrieve/477656'],
 sskleave:['Ethan Pippitt, Standing Stone Kennels: impulse control and leave it (video)','https://www.youtube.com/watch?v=PErOsMtMeC4'],
+sportdogbend:['SportDOG Brand, on Gun Dog Central: bending drills teach dogs to hunt efficiently','https://gundogcentral.com/articles/bending-drills-teach-dogs-to-hunt-efficiently'],
+westsearch:['Bob West, Gun Dog magazine: how to enhance a dog\'s search pattern','https://www.gundogmag.com/editorial/how-to-enhance-dogs-search-patterns/471085'],
 carterheel:['Jason Carter, Project Upland: teaching your dog to heel','https://projectupland.com/?p=7187'],
 macfheel:['Robin MacFarlane, Gun Dog Supply: teaching heel, one step at a time','https://www.gundogsupply.com/ec-video-blog-52-introducing-stairs.html'],
 smithbryant:['Susanna Love Smith with Ried Bryant, Gun Dog magazine: everyday obedience and pointing dogs','https://www.gundogmag.com/editorial/everyday-obedience-influencing-pointing-dogs/498319'],
@@ -241,23 +244,24 @@ smedley:['Talmage Smedley, Gun Dog magazine: introducing gunfire','https://www.g
 /* Each step: h title, s setup and gear, c cue sequence and reward, r reps, ok success before moving on, x common mistakes, stop when to stop or step back */
 const HOWTO={
 ecollar:{t:'E-collar conditioning (Garmin PRO 550 Plus)',vids:['ecollar','pro550'],src:['carter','macf','garmin'],
- pre:'The collar only backs up cues the dog already knows. Never use it on a dog that is scenting, pointing or on a bird.',
+ pre:'The collar only backs up cues the dog already knows. Never use it on a dog that is scenting, pointing or on a bird. Both dogs already respond to an e-collar, so steps 1 and 2 go quickly. Still find each dog\'s level on the Garmin, because levels differ between collars.',
  steps:[
  {h:'Let the dog wear the collar first',s:'Collar on and snug, dial on N so the keys are locked.',c:'No cues. Put it on for meals, play and walks, not only for training.',r:'Every outing for 3 to 5 days.',ok:'The dog doesn\'t react when you put the collar on.',x:'Putting the collar on only for training, so the dog learns it means pressure.',stop:'Rubbing or red spots: loosen it, rest the neck a day, and check fit again.'},
  {h:'Practice the handheld without the dog',s:'The handheld only.',c:'Pick a color, press tone, then the low key, until you can do it without looking down.',r:'About 10 presses for each dog\'s color.',ok:'You pick the right color and key in under half a second.',x:'Fumbling for the remote and missing the moment. Carter warns the timing window is about half a second.',stop:'If you still look down to find a key, keep practicing before you use it on a dog.'},
  {h:'Find each dog\'s working level',s:'Quiet yard, dog on leash and relaxed, collar snug with contact points on skin.',c:'Start at dial level 1, momentary, low key. One tap. Watch for an ear flick, head turn, lip lick or blink. If nothing, go up one step and tap again a few seconds later.',r:'One tap per level, a few seconds apart, until you see the first sign.',ok:'You have a working level written down for each dog under Gear.',x:'Starting high. A wet dog feels it more, so the level can change on wet days.',stop:'A yelp, jump or scramble means it\'s too high. Go back down, play with the dog and end the session.'},
  {h:'Pair it with COME on a leash',s:'6-foot leash at first, then the 15-foot long line. Cue: COME.',c:'Say the cue once while you hold continuous at the working level and guide gently with the leash. Let go of the button the moment the dog turns toward you. Praise and reward when the dog reaches you.',r:'5 to 8 reps a session, once or twice a day. MacFarlane does about a week of this before long-line recall.',ok:'The dog turns toward you on the cue before you guide with the leash.',x:'Using it for a cue the dog doesn\'t know yet, or raising the level when the dog is confused, not refusing.',stop:'If the dog cowers, slows down or avoids you, drop the level, go back to the leash alone, and ask Holzinger.'}]},
 
-name:{t:'Name and COME up close',vids:['recall','whistle'],src:['cacchio','macf'],nov:'There\'s no checked video just for name response. These two cover recall and the whistle.',
+name:{t:'Name and COME up close',vids:['recall','whistle'],src:['cacchio','macf'],
+ pre:'Week 1 is about the finish. Both dogs come with the e-collar but stop within range instead of coming all the way in. Pay only at your left leg, never for stopping short. This is the finish spot only: formal heel waits for week 5, and there is no sit at the leg for now.',nov:'There\'s no checked video just for name response. These two cover recall and the whistle.',
  steps:[
  {h:'Name game',s:'Indoors or a quiet yard, small soft treats in your pocket.',c:'Say the name once in a happy voice while the dog looks away. Mark "yes" the moment the head turns and reward.',r:'10 a session, twice a day, for a week.',ok:'The head turns fast 9 times out of 10 at home.',x:'Repeating the name, or using it to scold.',stop:'If the dog stops looking, slow down or use a better treat.'},
- {h:'Add COME up close',s:'Same quiet place, dog on a leash.',c:'Name, then COME once, and back up a few steps so the dog follows. Reward right at your feet. Touch the collar before the treat.',r:'5 to 8 a session.',ok:'Comes all the way to your hand from 2 to 5 yards every time.',x:'Rewarding a dog that stops short. MacFarlane only rewards a dog that comes all the way in.',stop:'If the dog hesitates, go back to a shorter distance.'},
+ {h:'Add COME up close',s:'Same quiet place, dog on a leash. Short calls of 2 to 5 yards.',c:'Name, then COME once, and back up a few steps so the dog follows. When it reaches your left leg, touch the collar, then treat, then FREE.',r:'5 to 8 a session.',ok:'Comes all the way to your left leg from 2 to 5 yards every time.',x:'Rewarding a dog that stops short. MacFarlane only rewards a dog that comes all the way in.',stop:'If the dog hesitates, go back to a shorter distance.'},
  {h:'Add small distractions',s:'Yard with a toy on the ground or someone walking by.',c:'Same as before. Call only when you can help the dog finish with the leash.',r:'5 a session.',ok:'4 of 5 all the way in. Then move on to recall on a long line.',x:'Calling the dog away from something fun every time, so COME means the fun ends.',stop:'Two misses in a row: make it easier.'}]},
 
 recall:{t:'Recall on a long line',vids:['recall'],src:['macf','carter'],
- pre:'Do e-collar conditioning before adding the collar to recall.',
+ pre:'Do e-collar conditioning before adding the collar to recall. Goal for weeks 1 and 2: the same COME on the long line that the dogs give with the collar, without leaning on the collar, and finished at your left leg.',
  steps:[
- {h:'Long line in a quiet yard',s:'15 to 30-foot long line on a flat collar or harness, never on the e-collar. Quiet yard.',c:'Let the dog wander. When it isn\'t looking at you, call once: name plus COME. If it doesn\'t turn, a light pull on the line, or the working-level tap if it\'s collar-conditioned. Reward only when the dog arrives within touching distance.',r:'3 to 5 a session, with a gap between calls.',ok:'4 of 5 come all the way in on the first call.',x:'Calling right as the dog wanders off. MacFarlane says that makes a dog that never leaves your side. Accepting a dog that stops partway.',stop:'If the dog slows down or looks worried, shorten the distance and pay better.'},
+ {h:'Long line in a quiet yard',s:'15 to 30-foot long line on a flat collar or harness, never on the e-collar. Quiet yard.',c:'Let the dog wander. When it isn\'t looking at you, call once: name plus COME. If it doesn\'t turn, a light pull on the line. In weeks 1 and 2 use the line, not the collar. Reward only when the dog arrives at your left leg.',r:'3 to 5 a session, with a gap between calls.',ok:'4 of 5 come all the way in on the first call.',x:'Calling right as the dog wanders off. MacFarlane says that makes a dog that never leaves your side. Accepting a dog that stops partway.',stop:'If the dog slows down or looks worried, shorten the distance and pay better.'},
  {h:'New places',s:'Same long line in a place with new smells, as MacFarlane does.',c:'Same sequence.',r:'3 to 5 a session.',ok:'4 of 5 all the way in, somewhere new.',x:'Repeating the cue over and over.',stop:'Misses: go back to the yard for a session.'},
  {h:'With distractions',s:'Bird scent nearby, or the other dog tied out at a distance.',c:'Same sequence, from a short distance first.',r:'3 to 5 a session.',ok:'4 of 5 all the way in with the distraction.',x:'Calling a dog off a pointed bird. Never stim a dog on scent.',stop:'If the dog ignores you twice, move farther from the distraction.'},
  {h:'Drop the line',s:'Let the line drag, then take it off.',c:'Same sequence. Step on the line if you need to.',r:'3 to 5 a session.',ok:'Same results as on the line.',x:'Going off line too soon.',stop:'One bad miss: back on the line for a week.'}]},
@@ -323,12 +327,20 @@ leaveit:{t:'LEAVE IT (Standing Stone method)',vids:['leaveit'],src:['sskleave'],
  {h:'Add the word',s:'Only once the dog leaves the food reliably.',c:'Say LEAVE IT as the dog starts toward the food. Standing Stone says tone matters more than the word, so use a low, flat voice. Mark the move away and pay from the other hand.',r:'A handful of reps a session.',ok:'Backs off when you say LEAVE IT.',x:'Using the word before the dog understands the game.',stop:'If the word stops working, go back to the open-hand game without it.'}]},
 
 heel:{t:'Heel on the EasyLead',vids:['heel','heelpos','heeldrill'],src:['carterheel','macfheel','smithbryant'],
- pre:'Heel position: shoulder even with your left leg, facing your way, loose leash, no forging, lagging or crossing in front. Heel is obedience. FREE ends it and sends the dog out to hunt, so keep the two apart and give plenty of free running ahead too. Cue HEEL. Release with FREE and your hand signal.',
+ pre:'Heel position: shoulder even with your left leg, facing your way, loose leash, no forging, lagging or crossing in front. Heel is obedience. FREE ends it and sends the dog out to hunt, so keep the two apart and give plenty of free running ahead too. Cue HEEL. Release with FREE and your hand signal. Formal heel starts in week 5, once COME is solid. Keep sessions to about 5 minutes and end with FREE and a run.',
  steps:[
- {h:'Find the position',s:'Quiet room or yard, EasyLead on, treats in a pouch on your left side. A wall or couch on the dog\'s far side helps keep it straight.',c:'Guide the dog to your left side with the lead or a treat at your leg. Say the heel cue as it lands in place, mark YES and reward right at your leg. Take one step and reward if it\'s still in place. Stop, reset, repeat.',r:'5 to 7 minutes per dog on obedience days.',ok:'Finds the position on the cue and holds it for several steps, then for 30 seconds standing in place.',x:'Holding the treat ahead of your leg, which pulls the dog forward. A tight lead. Repeating the cue.',stop:'If the dog gets frantic or shuts down, end with an easy rep and keep the next session shorter.'},
- {h:'Move and turn',s:'Same gear. Driveway or yard.',c:'Walk straight lines, then left turns, right turns and about-turns, with changes of speed. Reward often while the dog is in place. When you stop, the dog stops with you. Finish with FREE and let it run.',r:'5 to 7 minutes.',ok:'Walks 50 feet on a loose lead and turns without losing position.',x:'Pulling back on the lead, which only adds tension. Letting the dog drift a body length ahead.',stop:'If it keeps forging, make it easier: shorter lines, more turns, more rewards.'},
- {h:'Add distractions',s:'One new thing at a time: the other dog tied out nearby, family, other dogs at a distance, new places, good smells.',c:'Same cue and rewards. Start far from the distraction and close in over several sessions.',r:'5 to 7 minutes.',ok:'Holds heel around each distraction, then without constant lead guidance, and for up to 5 minutes.',x:'Adding two new things at once.',stop:'Two lost positions in a row: move farther away.'},
+ {h:'Find the position',s:'Quiet room or yard, EasyLead on, treats in a pouch on your left side. A wall or couch on the dog\'s far side helps keep it straight.',c:'Guide the dog to your left side with the lead or a treat at your leg. Say the heel cue as it lands in place, mark YES and reward right at your leg. Take one step and reward if it\'s still in place. Stop, reset, repeat.',r:'About 5 minutes, then FREE and a run.',ok:'Finds the position on the cue and holds it for several steps, then for 30 seconds standing in place.',x:'Holding the treat ahead of your leg, which pulls the dog forward. A tight lead. Repeating the cue.',stop:'If the dog gets frantic or shuts down, end with an easy rep and keep the next session shorter.'},
+ {h:'Move and turn',s:'Same gear. Driveway or yard.',c:'Walk straight lines, then left turns, right turns and about-turns, with changes of speed. Reward often while the dog is in place. When you stop, the dog stops with you. Finish with FREE and let it run.',r:'About 5 minutes, then FREE and a run.',ok:'Walks 50 feet on a loose lead and turns without losing position.',x:'Pulling back on the lead, which only adds tension. Letting the dog drift a body length ahead.',stop:'If it keeps forging, make it easier: shorter lines, more turns, more rewards.'},
+ {h:'Add distractions',s:'One new thing at a time: the other dog tied out nearby, family, other dogs at a distance, new places, good smells.',c:'Same cue and rewards. Start far from the distraction and close in over several sessions.',r:'About 5 minutes, then FREE and a run.',ok:'Holds heel around each distraction, then without constant lead guidance, and for up to 5 minutes.',x:'Adding two new things at once.',stop:'Two lost positions in a row: move farther away.'},
  {h:'Both dogs together',s:'Only once each dog heels well alone. Use a second handler for the first sessions.',c:'Heel one dog while the other waits nearby, then switch. Then walk both dogs with a handler each, then both with you.',r:'3 to 5 minutes.',ok:'Both keep position with two handlers, then with one, around mild distractions.',x:'Starting this before each dog is solid alone.',stop:'If either dog loses it, go back to one dog at a time.'}]},
+
+quarter:{t:'Quartering on the check cord',vids:['quarter','range'],src:['sportdogbend','westsearch'],
+ pre:'Quartering is a side-to-side search across the wind in front of you. The weave walk under Check-ins and range has the dog follow your turns. This drill adds the cord and then a turn cue, so the dog learns to swing on its own. Holzinger mentioned a turning drill. What he meant isn\'t confirmed, so ask him before you settle on a turn cue.',
+ steps:[
+ {h:'Diagonals on the cord',s:'Low cover, no birds, 25 to 30-foot check cord on a flat collar, not the e-collar. Start at the downwind end of the field, in the middle, as West does.',c:'Release with FREE and walk on a diagonal to the right while the dog runs ahead. When it reaches the end of the cord, turn on a diagonal to the left and give the cord a light tug. Praise the swing. SportDOG pictures it as walking a football end zone, hash mark to hash mark.',r:'A few turns a session. SportDOG runs it twice a day for a few days.',ok:'The dog turns when you turn, out in front of you, without circling behind.',x:'Letting the dog circle behind you to change direction. SportDOG says it must always run to your front.',stop:'If the dog hangs close or stops hunting, stop directing and let it run.'},
+ {h:'Add the turn cue',s:'Same field and cord.',c:'Once the dog starts to turn before the tug, give the turn cue just before you turn: the turn whistle, or a word if you pick one. Tug only if it doesn\'t turn.',r:'A few turns a session.',ok:'Turns on the cue with no tug most of the time.',x:'Cueing every single turn. SportDOG says leave room for the dog to turn on its own.',stop:'If the dog starts looking back nervously, go back to the cord alone.'},
+ {h:'Drop the cord',s:'Let the cord drag, then take it off.',c:'Same pattern. Step on the cord if you need to.',r:'SportDOG removes it after five or six good sessions.',ok:'Swings on your turns and looks back for you often.',x:'Taking it off before the dog turns reliably.',stop:'A bad miss: back on the cord for a few sessions.'},
+ {h:'Longer swings, real cover',s:'Week 9 on. Bigger fields, then heavier cover, worked across the wind.',c:'Turn less often so the dog ranges farther on each swing. For birds at the ends of the swings, use step 4 of Check-ins and range.',r:'10 to 15 minutes.',ok:'Hunts side to side across the wind without being told each time.',x:'Turning so often the dog can\'t range.',stop:'If it starts running off, shorten the swings and bring the cord back.'}]},
 
 gun:{t:'Gunfire with a trainer',vids:['gunmistakes','gunshy'],src:['smedley','morehouse'],
  pre:'Rosie: only when a trainer judges her comfortable, not by date. No surprise gunfire, ever. The sources don\'t agree on timing: Smedley fires before the bird is thrown, Morehouse fires while the dog chases. Do what Holzinger does.',
@@ -338,8 +350,10 @@ gun:{t:'Gunfire with a trainer',vids:['gunmistakes','gunshy'],src:['smedley','mo
  {h:'Add the shot',s:'Same setup, at the far distance.',c:'Fire in place of calling the dog. Smedley fires first, then throws the bird.',r:'Smedley does only 1 rep a session for a sensitive dog.',ok:'The dog looks toward the shot and is just as eager.',x:'Firing while the dog is already in full chase, which Smedley warns can teach the dog that birds bring the noise.',stop:'If the dog looks worried at setup, turns from the sound or loses eagerness, go back to no gun, then try farther away or with a quieter gun.'},
  {h:'Come closer slowly',s:'Same setup.',c:'Shorten the distance a little over many sessions.',r:'As the dog stays happy.',ok:'Relaxed at normal gun distance.',x:'Rushing.',stop:'Same signs: step back.'}]}};
 
+/* labels for how-to blocks in a given week */
+const WLEAD={1:{name:'Main skill',recall:'Main skill',ecollar:'Background habit',leaveit:'Quick review'},2:{recall:'Main skill',name:'Main skill',ecollar:'Background habit',leaveit:'Quick review'},3:{leaveit:'Quick review'},4:{quarter:'New this week'},5:{heel:'New this week'}};
 /* skills for each of the 24 weeks */
-const WSK=[['ecollar','name','heel','leaveit'],['recall','ecollar','heel','leaveit'],['whistle','name','heel','leaveit'],['checkcord','range','heel'],['checkcord'],['point','checkcord'],['point'],['point','checkcord'],['range'],['point'],['point','whoa'],['point','whoa'],['whistle','range','heel'],['recall','whistle'],['retrieve'],['retrieve'],['gun'],['gun','point'],['retrieve','point'],['point','whoa'],['range','backing','heel'],['backing','whoa','heel'],['point','range'],['point','retrieve','recall']];
+const WSK=[['name','recall','ecollar','leaveit'],['recall','name','ecollar','leaveit'],['whistle','name','leaveit'],['checkcord','range','quarter'],['checkcord','heel'],['point','checkcord','heel'],['point','heel'],['point','checkcord','heel'],['range','quarter'],['point'],['point','whoa'],['point','whoa'],['whistle','range','heel'],['recall','whistle'],['retrieve'],['retrieve'],['gun'],['gun','point'],['retrieve','point'],['point','whoa'],['range','backing','heel'],['backing','whoa','heel'],['point','range'],['point','retrieve','recall']];
 
 const PH=[
 {n:1,name:'Post-Holzinger baseline and home foundation',w:[1,4],dates:'Dec 21 to Jan 17',
@@ -362,7 +376,7 @@ const PH=[
  donts:['Don\'t drop individual sessions now that paired work starts']}];
 
 const W=[
-['Dec 21 to 27','Post-Holzinger baseline','Holzinger handoff and home baseline recorded per dog','twodog'],
+['Dec 21 to 27','Post-Holzinger baseline, then COME','Baseline recorded; COME all the way to your left leg on the long line without leaning on the collar','recall'],
 ['Dec 28 to Jan 3','Individual recall','More consistent response in easy settings','recall'],
 ['Jan 4 to 10','Whistle and handling foundations','Clear understanding of simple cues','whistle'],
 ['Jan 11 to 17','Field manners and first Horse & Hunt bird review','Cooperation and bird interest documented','checkcord'],
@@ -390,10 +404,10 @@ const W=[
 /* weekday 0=Sun */
 const DAYS=[
 {d:'Sun',who:[],what:'Recovery walk, review notes, update the trackers',min:'10 to 20 min',kind:'rest'},
-{d:'Mon',who:['rosie'],what:'Rosie: individual obedience and recall',min:'10 to 15 min',kind:'ob'},
-{d:'Tue',who:['maggie'],what:'Maggie: individual obedience and recall',min:'10 to 15 min',kind:'ob'},
+{d:'Mon',who:['rosie'],what:'Rosie: individual obedience and recall',min:'5 to 10 min',kind:'ob'},
+{d:'Tue',who:['maggie'],what:'Maggie: individual obedience and recall',min:'5 to 10 min',kind:'ob'},
 {d:'Wed',who:['rosie','maggie'],what:'Both: relaxed field walk, check-ins, handling',min:'15 to 25 min',kind:'walk'},
-{d:'Thu',who:['rosie','maggie'],what:'Individual skill work: alternate or split the dogs',min:'10 to 15 min each',kind:'skill'},
+{d:'Thu',who:['rosie','maggie'],what:'Individual skill work: alternate or split the dogs',min:'5 to 10 min each',kind:'skill'},
 {d:'Fri',who:[],what:'Rest, play, equipment prep',min:'',kind:'rest'},
 {d:'Sat',who:['rosie','maggie'],what:'Horse & Hunt or a field session',min:'30 to 60 min',kind:'field'}];
 
@@ -403,7 +417,7 @@ const HANDOFF=[
 ['h1','Strengths and current level on birds',0],['h2','Current level with gunfire',0],['h3','What to practice at home',0],['h4','What to avoid at home',0],
 ['h5','How to keep building Rosie\'s gun comfort',1],['h6','Signs that mean step back with Rosie',1],
 ['h7','How to handle creeping, flushing and chasing',0],['h8','How to build steadiness and retrieving without killing desire',0],
-['h11','Did you use any whistle patterns? Write each one down. (He used no set words, so the cue words are yours.)',0],['h9','Readiness signs for the next step',0],['h10','A follow-up checkpoint date',0]];
+['h11','Did you use any whistle patterns? Write each one down. (He used no set words, so the cue words are yours.)',0],['h12','The turning drill you mentioned: a turn cue on the check cord, or quartering? Which whistle or word?',0],['h9','Readiness signs for the next step',0],['h10','A follow-up checkpoint date',0]];
 
 const D1DOG=[
 {k:'recall',how:'recall',t:'Recall in an easy setting',min:'5 min',vid:'recall',
@@ -573,18 +587,19 @@ function day1Block(live){
 function dogCard(dog,inf,date){
   const D=DOGS[dog],day=DAYS[inf.wd],wk=inf.wk,c=col(dog);
   let main;
-  if(day.kind==='ob')main='<p><b>Obedience and recall, '+day.min+'.</b> Tie it to this week\'s focus where it fits.'+(WSK[inf.w-1].indexOf('heel')>=0?' About 5 to 7 minutes of it is heel.':'')+'</p>';
+  if(day.kind==='ob')main='<p><b>Obedience and recall, '+day.min+'.</b> Tie it to this week\'s focus where it fits.'+(WSK[inf.w-1].indexOf('heel')>=0?' About 5 minutes of it is heel, then FREE and a run.':'')+'</p>';
   else if(day.kind==='walk')main='<p><b>Relaxed field walk with both dogs.</b> Reward check-ins and use simple handling cues. Note each dog\'s range.</p>';
   else if(day.kind==='field')main='<p><b>Horse & Hunt or a field session, '+day.min+'.</b> Work '+D.her+' one at a time on birds.</p>';
   else main='<p><b>Individual skill work, '+day.min+'.</b></p>';
+  main+='<p class="sm"><b>One new skill a session.</b> Spend 5 to 10 minutes per dog: the main skill first, then a quick review of what the dog already knows.</p>'+(inf.w<=4?'<p class="sm"><b>No formal heel yet.</b> Leash manners only: stop when the leash goes tight, go when it\'s slack. Formal heel starts in week 5, once COME is solid.</p>':'');
   main+='<p>This week: <b>'+esc(wk[1])+'</b><br><span class="mut">Target: '+esc(wk[2])+'</span></p>'+vcard(wk[3],'Watch first');
   let sk=WSK[inf.w-1].slice();if(day.kind==='walk'&&sk.indexOf('range')<0)sk.unshift('range');
-  main+=sk.filter(k=>!(k==='gun'&&dog==='rosie')).map(k=>howto(k)).join('');
+  main+=sk.filter(k=>!(k==='gun'&&dog==='rosie')).map(k=>howto(k,(WLEAD[inf.w]||{})[k])).join('');
   if(dog==='rosie'&&sk.indexOf('gun')>=0)main+=howto('gun','Rosie, only with a trainer');
   if(inf.w===17||inf.w===18){if(dog==='rosie')main+=vcard('gunshy','For Rosie');}
   const extra=dog==='maggie'
-    ?'<p>Give Maggie <b>extra individual recall reps</b> at easy distances. Pay well for fast returns.</p>'+vcard('recall','Watch first')+howto('recall')
-    :'<p>Keep Rosie\'s recall sharp, but don\'t treat it as finished. A few easy reps, well rewarded.</p>'+howto('recall');
+    ?'<p>Give Maggie <b>extra individual recall reps</b> at easy distances. Pay well for fast returns.</p>'+(sk.includes('recall')?'<p class="sm">Same steps as the recall how-to above.</p>':vcard('recall','Watch first')+howto('recall'))
+    :'<p>Keep Rosie\'s recall sharp, but don\'t treat it as finished. A few easy reps, well rewarded.</p>'+(sk.includes('recall')?'<p class="sm">Same steps as the recall how-to above.</p>':howto('recall'));
   return '<div class="card dog '+D.cls+'"><h3>'+D.name+'</h3><p class="mut sm">'+(c?'Collar color: '+c:'Collar color not set yet. Add it under Gear.')+'</p>'+
    step(1,'Gear check','<ul><li>Select '+D.name+'\'s color'+(c?' ('+c+')':'')+' on the handheld.</li><li>Check collar fit, battery and contact points.</li><li>Keep the dial on N (keys locked) until you need it.</li></ul>'+vcard('twodog','Watch first'),date,dog)+
    step(2,'Warm up and settle','<p>Let '+D.her+' sniff and settle for a few minutes before you ask for anything.</p>',date,dog)+
@@ -681,7 +696,7 @@ function progress(){
 function plan(){
   const inf=info(TODAY);const cw=inf.w||0;
   let h='<h2>Weekly rhythm</h2><div class="card"><ul class="days">'+[1,2,3,4,5,6,0].map(i=>{const d=DAYS[i];return '<li'+(inf.wd===i?' class="now"':'')+'><b>'+d.d+'</b><span>'+esc(d.what)+(d.min?' <span class="mut">('+d.min+')</span>':'')+'</span></li>'}).join('')+'</ul><p class="note">Shorten or skip if a dog is tired, stressed, sore, overheated or not engaged.</p></div>';
-  h+='<h2>Cue words</h2>'+cueCard()+'<h2>Every session</h2><div class="card"><ol><li>Warm up and let the dog settle.</li><li>Work on one main skill.</li><li>Give each dog individual attention.</li><li>Finish with an easy success.</li><li>Log it right away.</li></ol></div>';
+  h+='<h2>Cue words</h2>'+cueCard()+'<h2>Every session</h2><div class="card"><ol><li>Warm up and let the dog settle.</li><li>Work on one new skill, then a quick review of known ones. 5 to 10 minutes per dog.</li><li>Give each dog individual attention.</li><li>Finish with an easy success.</li><li>Log it right away.</li></ol></div>';
   for(const p of PH){
     h+='<h2>Phase '+p.n+'</h2><div class="card"><h3>'+esc(p.name)+'</h3><p class="mut sm">Weeks '+p.w[0]+' to '+p.w[1]+' · '+p.dates+'</p>';
     for(let w=p.w[0];w<=p.w[1];w++){const x=W[w-1],v=V[x[3]];h+='<div class="wk'+(w===cw?' now':'')+'"><span class="no">'+w+'</span><div><b>'+esc(x[1])+'</b>'+(w===cw?' <span class="pill">This week</span>':'')+'<br><span class="mut sm">'+esc(x[0])+' · '+esc(x[2])+'</span><br><a href="https://www.youtube.com/watch?v='+v.id+'">Video: '+esc(v.t)+'</a>'+WSK[w-1].map(k=>howto(k)).join('')+'</div></div>'}
@@ -693,7 +708,7 @@ function plan(){
 }
 
 function videos(){
-  const G=[['E-collar and the PRO 550 Plus',['pro550','twodog','ecollar']],['Heel and LEAVE IT',['heel','heelpos','heeldrill','leaveit']],['Recall, whistle and range',['recall','whistle','range']],['Birds and pointing',['checkcord','naturalpoint','launcher','launchdemo','steady','whoa','whoa2']],['Retrieving',['retrieve']],['Gunfire',['gunmistakes','gunshy']],['Two dogs together',['backing']],['Background listening',['podcast']]];
+  const G=[['E-collar and the PRO 550 Plus',['pro550','twodog','ecollar']],['Heel and LEAVE IT',['heel','heelpos','heeldrill','leaveit']],['Recall, whistle, range and quartering',['recall','whistle','range','quarter']],['Birds and pointing',['checkcord','naturalpoint','launcher','launchdemo','steady','whoa','whoa2']],['Retrieving',['retrieve']],['Gunfire',['gunmistakes','gunshy']],['Two dogs together',['backing']],['Background listening',['podcast']]];
   let h='<h2>Video library</h2><p class="mut sm">Each one was checked by title, channel and description. Opens in YouTube.</p>';
   h+=G.map(([t,ks])=>'<div class="card"><h3>'+t+'</h3>'+ks.map(k=>vcard(k)).join('')+'</div>').join('');
   h+='<h2>ChatGPT\'s original list</h2><div class="card"><ul class="cues">'+
